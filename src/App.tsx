@@ -388,6 +388,16 @@ const quizQuestions = [
   { q: 'في أي سورة آية الكرسي؟', options: ['آل عمران','البقرة','النساء','المائدة'], correct: 1 },
   { q: 'ما قلب القرآن؟', options: ['يس','الرحمن','الملك','الكهف'], correct: 0 },
 ]
+const KEYS = ['$2a$10$o1kfRBLmEyXVEWiFT3OQyed3IYME4ZKvTEz9hBXbv2PVlWOg4.102']
+const BIN_ID = '6a15d85c0ccfe462544f6061'
+
+type DuaRequestItem = { id: string; name: string; reason: string; prayersCount: number; createdAt: number }
+
+const defaultDuaRequests: DuaRequestItem[] = [
+  { id: 'd1', name: 'والدة أحمد', reason: 'بالشفاء العاجل من المرض', prayersCount: 142, createdAt: Date.now() - 7200000 },
+  { id: 'd2', name: 'محمود عبد السلام', reason: 'بالتوفيق في الامتحانات', prayersCount: 85, createdAt: Date.now() - 10800000 },
+  { id: 'd3', name: 'فاطمة الزهراء', reason: 'بالذرية الصالحة', prayersCount: 230, createdAt: Date.now() - 86400000 },
+]
 
 // ========== Types ==========
 type PageAyah = { number: number; numberInSurah: number; text: string; surah: { number: number; name: string } }
@@ -1035,6 +1045,7 @@ function RuqyahSection() {
     </div>
   )
 }
+// Dua Requests Component - ادعوا لي
 function DuaRequests() {
   const [requests, setRequests] = useState<DuaRequestItem[]>(defaultDuaRequests)
   const [nameInput, setNameInput] = useState('')
