@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, createContext, useContext } from 'react'
 
 // ========== Data ==========
 const tasbeehOptions = [
@@ -394,8 +394,6 @@ type PageAyah = { number: number; numberInSurah: number; text: string; surah: { 
 type PrayerTime = { Fajr: string; Sunrise: string; Dhuhr: string; Asr: string; Maghrib: string; Isha: string }
 
 // ========== Context for Theme ==========
-import { createContext, useContext } from 'react'
-
 interface ThemeContextType {
   dark: boolean
   toggle: () => void
