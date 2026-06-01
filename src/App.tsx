@@ -1035,6 +1035,177 @@ function RuqyahSection() {
     </div>
   )
 }
+function DuaRequests() {
+  const [requests, setRequests] = useState<DuaRequestItem[]>(defaultDuaRequests)
+  const [nameInput, setNameInput] = useState('')
+  const [reasonInput, setReasonInput] = useState('')
+  const [showForm, setShowForm] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [prayedFor, setPrayedFor] = useState<Record<string, boolean>>(() => {
+    try { return JSON.parse(localStorage.getItem('prayed_for') || '{}') } catch { return {} }
+  })
+  const [toast, setToast] = useState<string | null>(null)
+  const { dark } = useTheme()
+
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const muted = dark ? '#94a3b8' : '#64748b'
+  const border = dark ? '#334155' : '#e2e8f0'
+
+  useEffect(() => { try { localStorage.setItem('prayed_for', JSON.stringify(prayedFor)) } catch {} }, [prayedFor])
+
+  const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 3000) }
+
+  const getTimeAgo = (ts: number) => {
+    const d = Date.now() - ts
+    const mins = Math.floor(d / 60000)
+    if (mins < 1) return 'الآن'
+    if (mins < 60) return `منذ ${mins} د`
+    const hrs = Math.floor(mins / 60)
+    if (hrs < 24) return `منذ ${hrs} س`
+    return `منذ ${Math.floor(hrs / 24)} ي`
+  }
+
+  const fetchRequests = useCallback(async () => {
+    try {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, { headers: { 'X-Master-Key': KEYS[0] } })
+      if (res.ok) {
+        const data = await res.json()
+        const items: DuaRequestItem[] = data.record?.requests || []
+        if (items.length > 0) setRequests(items.sort((a, b) => b.createdAt - a.createdAt).slice(0, 50))
+      }
+    } catch { }
+  }, [])
+
+  useEffect(() => { fetchRequests(); const i = setInterval(fetchRequests, 20000); return () => clearInterval(i) }, [fetchRequests])
+
+  const saveRequests = async (newReqs: DuaRequestItem[]) => {
+    setRequests(newReqs)
+    try {
+      await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': KEYS[0] },
+        body: JSON.stringify({ requests: newReqs })
+      })
+    } catch { }
+  }
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!nameInput.trim() || !reasonInput.trim()) return
+    setSubmitting(true)
+    const item: DuaRequestItem = { id: Date.now().toString(36) + Math.random().toString(36).substr(2, 6), name: nameInput, reason: reasonInput, prayersCount: 0, createdAt: Date.now() }
+    await saveRequests([item, ...requests].slice(0, 50))
+    setNameInput(''); setReasonInput(''); setShowForm(false); setSubmitting(false)
+    showToast('تمت إضافة طلبك بنجاح! 🤲')
+  }
+
+  const handlePray = async (id: string) => {
+    if (prayedFor[id]) return
+    setPrayedFor({ ...prayedFor, [id]: true })
+    await saveRequests(requests.map(r => r.id === id ? { ...r, prayersCount: r.prayersCount + 1 } : r))
+    showToast('تقبل الله منك! 🤲')
+  }
+
+  return (
+    <div>
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#04785720' : '#f0fdf4', color: '#047857', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
+          🤲 ادعوا لي بظهر الغيب
+        </span>
+      </div>
+
+      <div style={{ background: dark ? '#064e3b' : '#ecfdf5', border: '1px solid #6ee7b7', borderRadius: 12, padding: 12, marginBottom: 16 }}>
+        <p style={{ color: dark ? '#6ee7b7' : '#065f46', fontSize: 12, textAlign: 'center', lineHeight: 1.8, fontFamily: amiri, margin: 0 }}>
+          ❝ دعوة المسلم لأخيه بظهر الغيب مستجابة، عند رأسه ملك موكل كلما دعا لأخيه بخير، قال الملك: آمين ولك بالمثل ❞
+        </p>
+      </div>
+
+      {!showForm ? (
+        <button onClick={() => setShowForm(true)} style={{
+          width: '100%', padding: 14, borderRadius: 12, border: 'none',
+          background: 'linear-gradient(135deg, #059669, #047857)', color: '#fff',
+          fontWeight: 700, fontSize: 15, cursor: 'pointer', marginBottom: 16, boxShadow: '0 4px 12px rgba(5,150,105,0.3)'
+        }}>✍️ اطلب من إخوانك الدعاء</button>
+      ) : (
+        <form onSubmit={handleAdd} style={{ background: bg, border: '2px solid #10b981', borderRadius: 16, padding: 16, marginBottom: 16 }}>
+          <h4 style={{ color: '#047857', marginBottom: 12, fontSize: 15 }}>🤲 طلب دعاء جديد</h4>
+          <input value={nameInput} onChange={e => setNameInput(e.target.value)} placeholder="الاسم (والدي، أختي...)" maxLength={50} style={{
+            width: '100%', padding: '10px 12px', borderRadius: 8, border: `1px solid ${border}`,
+            fontSize: 14, background: bg, color: text, marginBottom: 10, boxSizing: 'border-box'
+          }} required />
+          <textarea value={reasonInput} onChange={e => setReasonInput(e.target.value)} placeholder="الدعاء المطلوب..." rows={5} maxLength={500} style={{
+            width: '100%', padding: '10px 12px', borderRadius: 8, border: `1px solid ${border}`,
+            fontSize: 14, background: bg, color: text, resize: 'vertical', fontFamily: cairo, marginBottom: 12, boxSizing: 'border-box'
+          }} required />
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button type="submit" disabled={submitting} style={{
+              flex: 1, padding: '10px 16px', borderRadius: 8, border: 'none',
+              background: submitting ? '#94a3b8' : '#059669', color: '#fff', fontWeight: 700, cursor: submitting ? 'wait' : 'pointer'
+            }}>{submitting ? '⏳...' : '✓ نشر'}</button>
+            <button type="button" onClick={() => setShowForm(false)} style={{
+              padding: '10px 16px', borderRadius: 8, border: `1px solid ${border}`,
+              background: bg, color: muted, fontWeight: 600, cursor: 'pointer'
+            }}>إلغاء</button>
+          </div>
+        </form>
+      )}
+
+      <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
+        <div style={{ flex: 1, background: dark ? '#064e3b' : '#f0fdf4', borderRadius: 12, padding: 12, textAlign: 'center' }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#059669' }}>{requests.length}</div>
+          <div style={{ fontSize: 11, color: '#065f46' }}>طلب</div>
+        </div>
+        <div style={{ flex: 1, background: dark ? '#1e3a5f' : '#eff6ff', borderRadius: 12, padding: 12, textAlign: 'center' }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#2563eb' }}>{requests.reduce((s, r) => s + r.prayersCount, 0)}</div>
+          <div style={{ fontSize: 11, color: '#1e40af' }}>دعوة</div>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {requests.map(req => {
+          const prayed = prayedFor[req.id]
+          return (
+            <div key={req.id} style={{
+              background: bg, border: prayed ? '2px solid #10b981' : `1px solid ${border}`,
+              borderRadius: 14, padding: 14
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg, #10b981, #059669)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12 }}>🙏</span>
+                  <span style={{ fontWeight: 700, color: text, fontSize: 14 }}>{req.name}</span>
+                </div>
+                <span style={{ fontSize: 10, color: muted }}>{getTimeAgo(req.createdAt)}</span>
+              </div>
+              <p style={{ color: dark ? '#cbd5e1' : '#334155', fontSize: 13, lineHeight: 1.7, background: dark ? '#0f172a' : '#f8fafc', padding: '10px 12px', borderRadius: 8, fontFamily: amiri, margin: '0 0 10px 0' }}>{req.reason}</p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: 12, color: muted }}>🤲 <strong style={{ color: '#059669' }}>{req.prayersCount}</strong> دعوا له</span>
+                <button onClick={() => handlePray(req.id)} disabled={prayed} style={{
+                  padding: '8px 14px', borderRadius: 8, border: 'none',
+                  background: prayed ? '#ecfdf5' : 'linear-gradient(135deg, #059669, #047857)',
+                  color: prayed ? '#10b981' : '#fff', fontWeight: 700, fontSize: 12, cursor: prayed ? 'default' : 'pointer'
+                }}>{prayed ? '✓ دعوت' : '🤲 ادعُ له'}</button>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      <button onClick={() => { fetchRequests(); showToast('تم التحديث') }} style={{
+        width: '100%', marginTop: 16, padding: 12, borderRadius: 10,
+        border: `1px solid ${border}`, background: bg, color: '#059669', fontWeight: 600, fontSize: 13, cursor: 'pointer'
+      }}>🔄 تحديث</button>
+
+      {toast && (
+        <div style={{
+          position: 'fixed', bottom: 32, left: '50%', transform: 'translateX(-50%)',
+          background: '#047857', color: '#fff', padding: '12px 24px', borderRadius: 999,
+          fontSize: 14, fontWeight: 700, boxShadow: '0 10px 25px rgba(4,120,87,0.4)', zIndex: 100
+        }}>{toast}</div>
+      )}
+    </div>
+  )
+}
 
 // Mushaf Reader - مع تغيير القارئ أثناء التشغيل
 const TOTAL_PAGES = 604
@@ -1731,6 +1902,7 @@ const tabConfig: { id: Tab; label: string; icon: string; color: string }[] = [
   { id: 'learn', label: 'تعليم', icon: '📚', color: '#047857' },
   { id: 'khatma', label: 'الختمة', icon: '✅', color: '#b45309' },
   { id: 'quiz', label: 'مسابقة', icon: '🧠', color: '#7c3aed' },
+  { id: 'duarequests', label: 'ادعوا لي', icon: '🙏', color: '#10b981' },
   { id: 'eid', label: 'العيد', icon: '🌙', color: '#dc2626' },
   { id: 'qibla', label: 'القبلة', icon: '🧭', color: '#b45309' },
 ]
@@ -1751,6 +1923,7 @@ function HomePage({ setTab }: { setTab: (tab: Tab) => void }) {
           { tab: 'azkar' as Tab, icon: '🤲', label: 'الأذكار', bg: 'linear-gradient(135deg, #d97706, #b45309)' },
           { tab: 'ruqyah' as Tab, icon: '✨', label: 'الرقية', bg: 'linear-gradient(135deg, #7c3aed, #6d28d9)' },
           { tab: 'tasbeeh' as Tab, icon: '📿', label: 'المسبحة', bg: 'linear-gradient(135deg, #10b981, #059669)' },
+          { tab: 'duarequests' as Tab, icon: '🙏', label: 'ادعوا لي', bg: 'linear-gradient(135deg, #047857, #065f46)' },
           { tab: 'learn' as Tab, icon: '📚', label: 'تعليم', bg: 'linear-gradient(135deg, #0891b2, #0e7490)' },
           { tab: 'khatma' as Tab, icon: '✅', label: 'الختمة', bg: 'linear-gradient(135deg, #f59e0b, #d97706)' },
           { tab: 'qibla' as Tab, icon: '🧭', label: 'القبلة', bg: 'linear-gradient(135deg, #b45309, #92400e)' },
@@ -1850,6 +2023,8 @@ export default function App() {
             {tab === 'khatma' && <Khatma />}
             {tab === 'quiz' && <Quiz />}
             {tab === 'eid' && <EidTakbeer />}
+            {tab === 'duarequests' && <DuaRequests />}
+
           </div>
 
           <footer style={{ textAlign: 'center', marginTop: 24, paddingBottom: 24 }}>
