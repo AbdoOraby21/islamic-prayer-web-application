@@ -42,1083 +42,1180 @@ const eidTakbeerOptions = [
   },
 ]
 
-// أذكار الصباح والمساء مع روابط الصوت
-const azkarCategories = [
+// الأذكار مع صوت ومكتوب
+const azkarMorning = [
+  { text: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', count: 1, title: 'آية الكرسي', audioId: 1 },
+  { text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', count: 3, title: 'سورة الإخلاص', audioId: 2 },
+  { text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ', count: 3, title: 'سورة الفلق', audioId: 3 },
+  { text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَٰهِ النَّاسِ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ مِنَ الْجِنَّةِ وَالنَّاسِ', count: 3, title: 'سورة الناس', audioId: 4 },
+  { text: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ', count: 1, title: 'أصبحنا وأصبح الملك', audioId: null },
+  { text: 'اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ', count: 1, title: 'دعاء الصباح', audioId: null },
+  { text: 'حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', count: 7, title: 'حسبي الله', audioId: null },
+  { text: 'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', count: 3, title: 'بسم الله الذي لا يضر', audioId: null },
+  { text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي', count: 1, title: 'دعاء شامل', audioId: null },
+  { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', count: 100, title: 'سبحان الله وبحمده', audioId: null },
+  { text: 'لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', count: 10, title: 'لا إله إلا الله', audioId: null },
+  { text: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', count: 100, title: 'أستغفر الله', audioId: null },
+]
+
+const azkarEvening = [
+  { text: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ', count: 1, title: 'آية الكرسي', audioId: 1 },
+  { text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', count: 3, title: 'سورة الإخلاص', audioId: 2 },
+  { text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ', count: 3, title: 'سورة الفلق', audioId: 3 },
+  { text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَٰهِ النَّاسِ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ مِنَ الْجِنَّةِ وَالنَّاسِ', count: 3, title: 'سورة الناس', audioId: 4 },
+  { text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ', count: 1, title: 'أمسنا وأمسى الملك', audioId: null },
+  { text: 'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ', count: 1, title: 'دعاء المساء', audioId: null },
+  { text: 'حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', count: 7, title: 'حسبي الله', audioId: null },
+  { text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', count: 3, title: 'أعوذ بكلمات الله التامات', audioId: null },
+  { text: 'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', count: 3, title: 'بسم الله الذي لا يضر', audioId: null },
+  { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', count: 100, title: 'سبحان الله وبحمده', audioId: null },
+]
+
+// الرقية الشرعية
+const ruqyahData = [
   {
-    id: 'morning',
-    name: 'أذكار الصباح',
-    icon: '🌅',
-    color: '#f59e0b',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/034.mp3'
+    id: 'fatiha',
+    title: 'سورة الفاتحة (رقية)',
+    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+    source: 'رقية بالقرآن الكريم',
+    color: '#059669'
   },
   {
-    id: 'evening',
-    name: 'أذكار المساء',
-    icon: '🌙',
-    color: '#6366f1',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/035.mp3'
+    id: 'ayat_kursi',
+    title: 'آية الكرسي',
+    text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+    source: 'البقرة: 255',
+    color: '#1d4ed8'
   },
   {
-    id: 'sleep',
-    name: 'أذكار النوم',
-    icon: '😴',
-    color: '#8b5cf6',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/036.mp3'
+    id: 'ikhlas',
+    title: 'سورة الإخلاص',
+    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+    source: 'سورة الإخلاص',
+    color: '#7c3aed'
   },
   {
-    id: 'wakeup',
-    name: 'أذكار الاستيقاظ',
-    icon: '☀️',
-    color: '#ec4899',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/037.mp3'
+    id: 'falak',
+    title: 'سورة الفلق',
+    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+    source: 'سورة الفلق',
+    color: '#b45309'
   },
   {
-    id: 'afterprayer',
-    name: 'أذكار بعد الصلاة',
-    icon: '🕌',
-    color: '#10b981',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/038.mp3'
+    id: 'nas',
+    title: 'سورة الناس',
+    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَٰهِ النَّاسِ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ مِنَ الْجِنَّةِ وَالنَّاسِ',
+    source: 'سورة الناس',
+    color: '#ec4899'
+  },
+  {
+    id: 'ruqyah_ayat',
+    title: 'آيات الرقية من القرآن',
+    text: 'وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ\n\nوَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ ۖ لَّا إِلَٰهَ إِلَّا هُوَ الرَّحْمَٰنُ الرَّحِيمُ\n\nفَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ\n\nلَا يَسْأَمُ الْإِنسَانُ مِن دُعَاءِ الْخَيْرِ وَإِن مَّسَّهُ الشَّرُّ يَئُوسٌ قَنُوطٌ\n\nرَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+    source: 'آيات قرآنية للرقية',
+    color: '#10b981'
+  },
+  {
+    id: 'ruqyah_nabawiyya',
+    title: 'أدعية نبوية للرقية',
+    text: 'اللَّهُمَّ رَبَّ النَّاسِ مُذْهِبَ الْبَاسِ اشْفِهِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ شِفَاءً لاَ يُغَادِرُ سَقَمًا\n\nأَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ\n\nبِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ\n\nاللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ',
+    source: 'أدعية نبوية مأثورة',
+    color: '#dc2626'
+  },
+  {
+    id: 'treatment',
+    title: 'علاج العين والحسد',
+    text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ\n\nاللَّهُمَّ مُصَوِّبَ الْقُلُوبِ تَوَّقَ قُلُوبَنَا عَلَى طَاعَتِكَ\n\nأَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ الَّتِي لاَ يُجَاوِزُهُنَّ بَرٌّ وَلاَ فَاجِرٌ، مِنْ شَرِّ مَا نَزَلَ بِالْهَوَاءِ، وَمِنْ شَرِّ مَا فِي السَّمَاءِ وَمَا نَزَلَ مِنْهَا، وَمِنْ شَرِّ مَا فِي الأَرْضِ وَمَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ مَا فِي الْبَحْرِ وَمَا يَدْخُلُهُ، وَمِنْ شَرِّ الضَّالِّينَ، وَمِنْ شَرِّ كُلِّ ذِي ضَرٍّ إِذَا وَقَبَ',
+    source: 'أدعية الرقية الشرعية',
+    color: '#8b5cf6'
   },
 ]
 
-// أدعية مأثورة مع روابط صوت
-const duasList = [
+// الأدعية المميزة
+const featuredDuas = [
   {
     id: 1,
-    title: 'دعاء ختم القرآن',
-    text: 'اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/064.mp3'
+    title: 'دعاء الصباح',
+    text: 'اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ',
+    icon: '🌅',
+    color: '#f59e0b',
+    bgGradient: 'linear-gradient(135deg, #fef3c7, #fde68a)',
   },
   {
     id: 2,
-    title: 'دعاء السفر',
-    text: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/042.mp3'
+    title: 'دعاء الفرج',
+    text: 'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',
+    icon: '🤲',
+    color: '#059669',
+    bgGradient: 'linear-gradient(135deg, #d1fae5, #a7f3d0)',
   },
   {
     id: 3,
-    title: 'دعاء الاستخارة',
-    text: 'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/051.mp3'
+    title: 'سيد الاستغفار',
+    text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ',
+    icon: '💚',
+    color: '#6366f1',
+    bgGradient: 'linear-gradient(135deg, #e0e7ff, #c7d2fe)',
   },
-  {
-    id: 4,
-    title: 'دعاء دخول المسجد',
-    text: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/018.mp3'
-  },
-  {
-    id: 5,
-    title: 'دعاء الخروج من المنزل',
-    text: 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
-    audioUrl: 'https://download.tvquran.com/download/selections/azkar/016.mp3'
-  },
+]
+
+const duasList = [
+  { id: 1, title: 'دعاء الاستخارة', text: 'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ وَتَعْلَمُ وَلَا أَعْلَمُ وَأَنْتَ عَلَّامُ الْغُيُوبِ' },
+  { id: 2, title: 'دعاء الهم والحزن', text: 'اللَّهُمَّ إِنِّي عَبْدُكَ ابْنُ عَبْدِكَ ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ' },
+  { id: 3, title: 'دعاء الفرج', text: 'لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ' },
+  { id: 4, title: 'دعاء لبس الثوب', text: 'الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ' },
+  { id: 5, title: 'دعاء دخول المسجد', text: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ' },
+  { id: 6, title: 'دعاء الخروج من المنزل', text: 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ' },
 ]
 
 const surahNames = [
-  'الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال',
-  'التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل',
-  'الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور',
-  'الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة',
-  'الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر',
-  'فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح',
-  'الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة',
-  'الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن',
-  'الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن',
-  'المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس',
-  'التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية',
-  'الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق',
-  'القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة',
-  'الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص',
+  'الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل',
+  'الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة',
+  'الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح',
+  'الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن',
+  'الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس',
+  'التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق',
+  'القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص',
   'الفلق','الناس',
 ]
 
-// قائمة القراء المتاحين
 const reciters = [
-  { id: 'alafasy', name: 'مشاري العفاسي', folder: 'Alafasy_128kbps', surahEdition: 'ar.alafasy' },
-  { id: 'abdulbasit', name: 'عبد الباسط عبد الصمد', folder: 'Abdul_Basit_Murattal_192kbps', surahEdition: 'ar.abdulbasitmurattal' },
-  { id: 'husary', name: 'محمود خليل الحصري', folder: 'Husary_128kbps', surahEdition: 'ar.husary' },
-  { id: 'minshawi', name: 'محمد صديق المنشاوي', folder: 'Minshawy_Murattal_128kbps', surahEdition: 'ar.minshawi' },
-  { id: 'sudais', name: 'عبد الرحمن السديس', folder: 'Sudais_128kbps', surahEdition: 'ar.sudais' },
-  { id: 'shuraym', name: 'سعود الشريم', folder: 'Shuraym_128kbps', surahEdition: 'ar.shuraym' },
-  { id: 'maher', name: 'ماهر المعيقلي', folder: 'MaherAlMuaiqly128kbps', surahEdition: 'ar.mahermuaiqly' },
-  { id: 'ajamy', name: 'أحمد العجمي', folder: 'Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net', surahEdition: 'ar.ahmedajamy' },
+  { id: 'alafasy', name: 'مشاري العفاسي', type: 'مرتل', server: 'https://server8.mp3quran.net/afs' },
+  { id: 'husary', name: 'محمود خليل الحصري', type: 'مرتل', server: 'https://server13.mp3quran.net/husr' },
+  { id: 'sudais', name: 'عبد الرحمن السديس', type: 'مرتل', server: 'https://server11.mp3quran.net/sds' },
+  { id: 'maher', name: 'ماهر المعيقلي', type: 'مرتل', server: 'https://server12.mp3quran.net/maher' },
+  { id: 'ghamdi', name: 'سعد الغامدي', type: 'مرتل', server: 'https://server7.mp3quran.net/s_gmd' },
+]
+
+// تعليم الصلاة
+const prayerLessons = [
+  {
+    id: 'wudu',
+    title: 'الوضوء',
+    icon: '💧',
+    steps: [
+      { title: 'النية', desc: 'انوِ الوضوء في قلبك' },
+      { title: 'التسمية', desc: 'قل: بسم الله' },
+      { title: 'غسل الكفين', desc: 'اغسل كفيك ثلاث مرات' },
+      { title: 'المضمضة والمستنشق', desc: 'تمضمض واستنشق ثلاثاً' },
+      { title: 'غسل الوجه', desc: 'اغسل وجهك ثلاث مرات' },
+      { title: 'غسل اليدين', desc: 'اغسل يديك إلى المرفقين' },
+      { title: 'مسح الرأس', desc: 'امسح رأسك مرة واحدة' },
+      { title: 'مسح الأذنين', desc: 'امسح أذنيك بالسبابتين' },
+      { title: 'غسل القدمين', desc: 'اغسل قدميك إلى الكعبين ثلاثاً' },
+    ]
+  },
+  {
+    id: 'prayer',
+    title: 'كيفية الصلاة',
+    icon: '🕌',
+    steps: [
+      { title: 'استقبال القبلة', desc: 'وجه تجاه الكعبة' },
+      { title: 'النية وتكبيرة الإحرام', desc: 'قل: الله أكبر' },
+      { title: 'قراءة الفاتحة', desc: 'اقرأ سورة الفاتحة' },
+      { title: 'الركوع', desc: 'قل: سبحان ربي العظيم' },
+      { title: 'القيام', desc: 'قل: سمع الله لمن حمده' },
+      { title: 'السجود', desc: 'قل: سبحان ربي الأعلى' },
+      { title: 'الجلوس بين السجدتين', desc: 'قل: رب اغفر لي' },
+      { title: 'التشهد والتسليم', desc: 'اقرأ التشهد وسلم' },
+    ]
+  },
 ]
 
 const quizQuestions = [
-  { q: 'كم عدد سور القرآن الكريم؟', options: ['112','113','114','115'], correct: 2 },
-  { q: 'ما هي أطول سورة في القرآن؟', options: ['آل عمران','البقرة','النساء','المائدة'], correct: 1 },
-  { q: 'ما هي أقصر سورة في القرآن؟', options: ['الكوثر','الإخلاص','الفلق','الناس'], correct: 0 },
+  { q: 'كم عدد سور القرآن؟', options: ['112','113','114','115'], correct: 2 },
+  { q: 'أطول سورة في القرآن؟', options: ['آل عمران','البقرة','النساء','المائدة'], correct: 1 },
+  { q: 'أقصر سورة في القرآن؟', options: ['الكوثر','الإخلاص','الفلق','الناس'], correct: 0 },
   { q: 'كم عدد أجزاء القرآن؟', options: ['28','29','30','31'], correct: 2 },
   { q: 'في أي سورة آية الكرسي؟', options: ['آل عمران','البقرة','النساء','المائدة'], correct: 1 },
-  { q: 'ما السورة التي تسمى قلب القرآن؟', options: ['يس','الرحمن','الملك','الكهف'], correct: 0 },
+  { q: 'ما قلب القرآن؟', options: ['يس','الرحمن','الملك','الكهف'], correct: 0 },
 ]
+
+// ========== Types ==========
+type PageAyah = { number: number; numberInSurah: number; text: string; surah: { number: number; name: string } }
+type PrayerTime = { Fajr: string; Sunrise: string; Dhuhr: string; Asr: string; Maghrib: string; Isha: string }
+
+// ========== Context for Theme ==========
+import { createContext, useContext } from 'react'
+
+interface ThemeContextType {
+  dark: boolean
+  toggle: () => void
+}
+
+const ThemeContext = createContext<ThemeContextType>({ dark: false, toggle: () => {} })
+
+const useTheme = () => useContext(ThemeContext)
 
 // ========== Styles ==========
 const amiri = "'Amiri', 'Traditional Arabic', serif"
 const cairo = "'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif"
 
-const styles = {
-  card: { 
-    background: '#fff', 
-    borderRadius: 20, 
-    padding: 20, 
-    boxShadow: '0 4px 20px rgba(0,0,0,0.06)' 
-  } as React.CSSProperties,
-  badge: (bg: string, color: string) => ({ 
-    display: 'inline-flex', 
-    alignItems: 'center', 
-    gap: 8, 
-    background: bg, 
-    color, 
-    padding: '8px 16px', 
-    borderRadius: 999, 
-    fontSize: 14, 
-    fontWeight: 600 
-  }) as React.CSSProperties,
-  btn: (bg: string, color: string) => ({ 
-    padding: '12px 24px', 
-    borderRadius: 12, 
-    background: bg, 
-    color, 
-    border: 'none', 
-    fontWeight: 600, 
-    cursor: 'pointer', 
-    fontSize: 14, 
-    transition: 'all 0.2s' 
-  }) as React.CSSProperties,
-  btnFull: (bg: string, color: string) => ({ 
-    width: '100%', 
-    padding: 16, 
-    borderRadius: 16, 
-    background: bg, 
-    color, 
-    border: 'none', 
-    fontWeight: 700, 
-    cursor: 'pointer', 
-    fontSize: 16 
-  }) as React.CSSProperties,
+// ========== Components ==========
+
+// Feature Dua
+function FeaturedDua() {
+  const [current, setCurrent] = useState(0)
+  const [copied, setCopied] = useState(false)
+  const { dark } = useTheme()
+  const dua = featuredDuas[current]
+
+  useEffect(() => {
+    const i = setInterval(() => setCurrent(p => (p + 1) % featuredDuas.length), 10000)
+    return () => clearInterval(i)
+  }, [])
+
+  return (
+    <div style={{
+      background: dark ? 'linear-gradient(135deg, #1e293b, #334155)' : dua.bgGradient,
+      borderRadius: 20,
+      padding: 20,
+      marginBottom: 20,
+      border: `2px solid ${dark ? '#475569' : `${dua.color}30`}`,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+        <span style={{ fontSize: 28 }}>{dua.icon}</span>
+        <h3 style={{ fontWeight: 700, color: dark ? '#f8fafc' : dua.color, fontSize: 16, margin: 0 }}>{dua.title}</h3>
+      </div>
+      <p style={{ fontFamily: amiri, fontSize: 20, lineHeight: 2, color: dark ? '#e2e8f0' : '#1e293b', textAlign: 'center', margin: '0 0 16px' }}>
+        {dua.text}
+      </p>
+      <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
+        <button
+          onClick={() => { navigator.clipboard.writeText(dua.text); setCopied(true); setTimeout(() => setCopied(false), 2000) }}
+          style={{
+            padding: '8px 16px', borderRadius: 10, border: 'none',
+            background: copied ? '#10b981' : dark ? '#475569' : '#fff',
+            color: copied ? '#fff' : dark ? '#f8fafc' : dua.color,
+            fontWeight: 600, fontSize: 13, cursor: 'pointer'
+          }}
+        >
+          {copied ? '✓ تم النسخ' : '📋 نسخ'}
+        </button>
+        <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+          {featuredDuas.map((_, i) => (
+            <button key={i} onClick={() => setCurrent(i)} style={{
+              width: 8, height: 8, borderRadius: '50%', border: 'none',
+              background: i === current ? dua.color : dark ? '#64748b' : '#d1d5db', cursor: 'pointer', padding: 0
+            }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 }
 
-// ========== Mushaf Quran Reader ==========
+// Prayer Times
+function PrayerTimes() {
+  const [times, setTimes] = useState<PrayerTime | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [hijriDate, setHijriDate] = useState('')
+  const [nextPrayer, setNextPrayer] = useState<{ name: string; time: string; remaining: string } | null>(null)
+  const [manualCity, setManualCity] = useState('Cairo')
+  const { dark } = useTheme()
+
+  const prayerNames: Record<string, { ar: string; icon: string }> = {
+    Fajr: { ar: 'الفجر', icon: '🌙' },
+    Sunrise: { ar: 'الشروق', icon: '🌅' },
+    Dhuhr: { ar: 'الظهر', icon: '☀️' },
+    Asr: { ar: 'العصر', icon: '🌤️' },
+    Maghrib: { ar: 'المغرب', icon: '🌆' },
+    Isha: { ar: 'العشاء', icon: '🌃' },
+  }
+
+  const fetchTimes = useCallback(async (city: string) => {
+    setLoading(true)
+    try {
+      const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=&method=5`)
+      const data = await res.json()
+      if (data.code === 200) {
+        setTimes(data.data.timings)
+        setHijriDate(`${data.data.date.hijri.day} ${data.data.date.hijri.month.ar} ${data.data.date.hijri.year}`)
+        const now = new Date()
+        const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
+        for (const p of prayers) {
+          const [h, m] = data.data.timings[p].split(':').map(Number)
+          const pt = new Date(); pt.setHours(h, m, 0, 0)
+          if (pt > now) {
+            const diff = pt.getTime() - now.getTime()
+            const hrs = Math.floor(diff / 3600000)
+            const mins = Math.floor((diff % 3600000) / 60000)
+            setNextPrayer({ name: prayerNames[p].ar, time: data.data.timings[p], remaining: hrs > 0 ? `${hrs} س ${mins} د` : `${mins} دقيقة` })
+            return
+          }
+        }
+        setNextPrayer({ name: 'الفجر', time: data.data.timings.Fajr, remaining: 'غداً' })
+      }
+    } catch { }
+    setLoading(false)
+  }, [])
+
+  useEffect(() => { fetchTimes(manualCity) }, [manualCity])
+
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const muted = dark ? '#94a3b8' : '#64748b'
+  const border = dark ? '#334155' : '#e2e8f0'
+
+  return (
+    <div>
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#1e40af20' : '#eff6ff', color: '#3b82f6', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
+          🕌 مواعيد الصلاة
+        </span>
+      </div>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        <input value={manualCity} onChange={e => setManualCity(e.target.value)} placeholder="المدينة..." onKeyDown={e => e.key === 'Enter' && fetchTimes(manualCity)} style={{
+          flex: 1, padding: '10px 14px', borderRadius: 10, border: `1px solid ${border}`,
+          background: bg, color: text, fontSize: 14
+        }} />
+        <button onClick={() => fetchTimes(manualCity)} style={{
+          padding: '10px 20px', borderRadius: 10, border: 'none',
+          background: '#2563eb', color: '#fff', fontWeight: 600, cursor: 'pointer'
+        }}>بحث</button>
+      </div>
+      {loading ? (
+        <div style={{ textAlign: 'center', padding: 40 }}>
+          <div style={{ width: 40, height: 40, border: `4px solid ${border}`, borderTop: '4px solid #2563eb', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
+          <p style={{ color: muted }}>جاري التحميل...</p>
+        </div>
+      ) : times ? (
+        <>
+          <div style={{ background: 'linear-gradient(135deg, #1e40af, #3b82f6)', borderRadius: 16, padding: 16, marginBottom: 16, color: '#fff', textAlign: 'center' }}>
+            <div style={{ fontSize: 13, opacity: 0.9 }}>{manualCity}</div>
+            <div style={{ fontFamily: amiri, fontSize: 18 }}>{hijriDate}</div>
+          </div>
+          {nextPrayer && (
+            <div style={{ background: 'linear-gradient(135deg, #059669, #10b981)', borderRadius: 16, padding: 20, marginBottom: 16, color: '#fff', textAlign: 'center' }}>
+              <div style={{ fontSize: 13, opacity: 0.9 }}>الصلاة القادمة</div>
+              <div style={{ fontSize: 28, fontWeight: 700, margin: '8px 0' }}>{nextPrayer.name}</div>
+              <div style={{ fontSize: 22 }}>{nextPrayer.time}</div>
+              <div style={{ fontSize: 14, marginTop: 8, opacity: 0.9 }}>⏳ متبقي {nextPrayer.remaining}</div>
+            </div>
+          )}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {(['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'] as const).map(p => (
+              <div key={p} style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px',
+                background: dark ? '#334155' : '#f8fafc', borderRadius: 12,
+                border: `1px ${nextPrayer?.name === prayerNames[p].ar ? 'solid #10b981' : `solid ${border}`}`
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span style={{ fontSize: 20 }}>{prayerNames[p].icon}</span>
+                  <span style={{ fontWeight: 600, color: text }}>{prayerNames[p].ar}</span>
+                </div>
+                <span style={{ fontWeight: 700, color: '#2563eb', fontSize: 18 }}>{times[p]}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : null}
+    </div>
+  )
+}
+
+// Qibla Direction
+function QiblaDirection() {
+  const [angle, setAngle] = useState<number | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [compassActive, setCompassActive] = useState(false)
+  const [compassAngle, setCompassAngle] = useState(0)
+  const { dark } = useTheme()
+
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(async pos => {
+        try {
+          const res = await fetch(`https://api.aladhan.com/v1/qibla/${pos.coords.latitude}/${pos.coords.longitude}`)
+          const data = await res.json()
+          if (data.code === 200) setAngle(data.data.direction)
+        } catch { }
+        setLoading(false)
+      }, () => setLoading(false))
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!compassActive) return
+    const handler = (e: DeviceOrientationEvent) => { if (e.alpha !== null) setCompassAngle(e.alpha) }
+    window.addEventListener('deviceorientation', handler)
+    return () => window.removeEventListener('deviceorientation', handler)
+  }, [compassActive])
+
+  const enableCompass = async () => {
+    if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+      try { await (DeviceOrientationEvent as any).requestPermission() } catch { }
+    }
+    setCompassActive(true)
+  }
+
+  const qiblaDir = angle !== null ? angle - compassAngle : 0
+
+  return (
+    <div>
+      <div style={{ textAlign: 'center', marginBottom: 20 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#b4530920' : '#fef3c7', color: '#b45309', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
+          🧭 اتجاه القبلة
+        </span>
+      </div>
+      {loading ? (
+        <div style={{ textAlign: 'center', padding: 40 }}>
+          <div style={{ width: 40, height: 40, border: `4px solid ${dark ? '#475569' : '#fde68a'}`, borderTop: '4px solid #d97706', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
+          <p style={{ color: dark ? '#94a3b8' : '#92400e' }}>جاري تحديد الموقع...</p>
+        </div>
+      ) : (
+        <div style={{ textAlign: 'center' }}>
+          <div style={{
+            position: 'relative', width: 260, height: 260, margin: '0 auto 24px',
+            borderRadius: '50%', background: dark ? '#334155' : 'linear-gradient(135deg, #fef3c7, #fde68a)',
+            border: `8px solid ${dark ? '#d97706' : '#b45309'}`,
+            boxShadow: `0 10px 40px ${dark ? 'rgba(217,119,6,0.2)' : 'rgba(217,119,6,0.3)'}`
+          }}>
+            <div style={{ position: 'absolute', top: 16, left: '50%', transform: 'translateX(-50%)', fontWeight: 700, color: '#dc2626', fontSize: 14 }}>شمال</div>
+            <div style={{ position: 'absolute', bottom: 16, left: '50%', transform: 'translateX(-50%)', fontWeight: 600, color: dark ? '#94a3b8' : '#374151', fontSize: 12 }}>جنوب</div>
+            <div style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', fontWeight: 600, color: dark ? '#94a3b8' : '#374151', fontSize: 12 }}>شرق</div>
+            <div style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontWeight: 600, color: dark ? '#94a3b8' : '#374151', fontSize: 12 }}>غرب</div>
+            <div style={{
+              position: 'absolute', top: '50%', left: '50%', width: 80, height: 4,
+              background: 'linear-gradient(to right, #059669, #10b981)',
+              transformOrigin: 'left center', transform: `translate(0, -50%) rotate(${-qiblaDir}deg)`,
+              transition: 'transform 0.3s', borderRadius: 4
+            }}>
+              <div style={{ position: 'absolute', right: -8, top: -6, width: 0, height: 0, borderLeft: '16px solid #059669', borderTop: '8px solid transparent', borderBottom: '8px solid transparent' }} />
+            </div>
+            <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontSize: 36 }}>🕋</div>
+          </div>
+          {angle && (
+            <div style={{ background: dark ? '#334155' : '#ecfdf5', borderRadius: 12, padding: 12, marginBottom: 16 }}>
+              <p style={{ color: dark ? '#10b981' : '#065f46', fontWeight: 600, margin: 0 }}>
+                اتجاه القبلة: {Math.round(angle)}° من الشمال
+              </p>
+            </div>
+          )}
+          {!compassActive && (
+            <button onClick={enableCompass} style={{
+              width: '100%', padding: 16, borderRadius: 16,
+              background: 'linear-gradient(135deg, #d97706, #f59e0b)', color: '#fff',
+              border: 'none', fontWeight: 700, fontSize: 16, cursor: 'pointer'
+            }}>🧭 تفعيل البوصلة</button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Azkar Section (Audio + Written)
+function AzkarSection() {
+  const [tab, setTab] = useState<'morning' | 'evening' | 'dua'>('morning')
+  const [selectedDua, setSelectedDua] = useState(duasList[0])
+  const [copied, setCopied] = useState(false)
+  const [counts, setCounts] = useState<Record<string, number>>({})
+  const [expandedIdx, setExpandedIdx] = useState<number | null>(null)
+  const [playingId, setPlayingId] = useState<string | null>(null)
+  const { dark } = useTheme()
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  const azkarList = tab === 'morning' ? azkarMorning : azkarEvening
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const muted = dark ? '#94a3b8' : '#64748b'
+  const border = dark ? '#334155' : '#e2e8f0'
+
+  const playAudio = (id: string) => {
+    if (audioRef.current) { audioRef.current.pause() }
+    if (playingId === id) { setPlayingId(null); return }
+    // Audio files from quran.com API for short surahs
+    const audioMap: Record<number, string> = {
+      1: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/255.mp3', // Ayat Kursi
+      2: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3', // Ikhlas
+      3: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3', // Falak
+      4: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3', // Nas
+    }
+    const audio = new Audio(audioMap[id] || audioMap[1])
+    audioRef.current = audio
+    setPlayingId(id)
+    audio.onended = () => setPlayingId(null)
+    audio.onerror = () => setPlayingId(null)
+    audio.play().catch(() => setPlayingId(null))
+  }
+
+  const increment = (idx: number) => {
+    const key = `${tab}-${idx}`
+    const current = counts[key] || 0
+    if (current < azkarList[idx].count) {
+      setCounts({ ...counts, [key]: current + 1 })
+      if (navigator.vibrate) navigator.vibrate(30)
+    }
+  }
+
+  const resetAzkar = () => {
+    const newCounts = { ...counts }
+    azkarList.forEach((_, i) => delete newCounts[`${tab}-${i}`])
+    setCounts(newCounts)
+  }
+
+  const totalDone = azkarList.reduce((acc, z, i) => acc + Math.min(counts[`${tab}-${i}`] || 0, z.count), 0)
+  const totalTarget = azkarList.reduce((acc, z) => acc + z.count, 0)
+  const pct = (totalDone / totalTarget) * 100
+
+  return (
+    <div>
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#d9770620' : '#fef3c7', color: '#d97706', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
+          🤲 الأذكار والأدعية
+        </span>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        <button onClick={() => setTab('morning')} style={{ flex: 1, padding: 12, borderRadius: 12, border: 'none', background: tab === 'morning' ? '#f59e0b' : dark ? '#334155' : '#f1f5f9', color: tab === 'morning' ? '#fff' : muted, fontWeight: 700, cursor: 'pointer' }}>🌅 الصباح</button>
+        <button onClick={() => setTab('evening')} style={{ flex: 1, padding: 12, borderRadius: 12, border: 'none', background: tab === 'evening' ? '#6366f1' : dark ? '#334155' : '#f1f5f9', color: tab === 'evening' ? '#fff' : muted, fontWeight: 700, cursor: 'pointer' }}>🌙 المساء</button>
+        <button onClick={() => setTab('dua')} style={{ flex: 1, padding: 12, borderRadius: 12, border: 'none', background: tab === 'dua' ? '#d97706' : dark ? '#334155' : '#f1f5f9', color: tab === 'dua' ? '#fff' : muted, fontWeight: 700, cursor: 'pointer' }}>🤲 الأدعية</button>
+      </div>
+
+      {tab !== 'dua' ? (
+        <>
+          <div style={{ marginBottom: 12 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+              <span style={{ fontSize: 12, color: muted }}>التقدم</span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#d97706' }}>{Math.round(pct)}%</span>
+            </div>
+            <div style={{ height: 8, background: dark ? '#475569' : '#e2e8f0', borderRadius: 4 }}>
+              <div style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(to left, #f59e0b, #fbbf24)', borderRadius: 4, transition: 'width 0.3s' }} />
+            </div>
+          </div>
+          <button onClick={resetAzkar} style={{ width: '100%', padding: 10, borderRadius: 10, border: `1px solid ${border}`, background: bg, color: muted, fontWeight: 600, fontSize: 13, cursor: 'pointer', marginBottom: 16 }}>🔄 إعادة العد</button>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {azkarList.map((zikr, idx) => {
+              const key = `${tab}-${idx}`
+              const count = counts[key] || 0
+              const done = count >= zikr.count
+              const expanded = expandedIdx === idx
+              return (
+                <div key={idx} style={{
+                  background: done ? (dark ? '#064e3b' : '#ecfdf5') : bg,
+                  border: `1px ${done ? 'solid #10b981' : `solid ${border}`}`,
+                  borderRadius: 16, overflow: 'hidden'
+                }}>
+                  <div onClick={() => setExpandedIdx(expanded ? null : idx)} style={{
+                    padding: 16, cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      {zikr.audioId && (
+                        <button onClick={e => { e.stopPropagation(); playAudio(zikr.audioId!.toString()) }} style={{
+                          width: 36, height: 36, borderRadius: '50%', border: 'none',
+                          background: playingId === zikr.audioId?.toString() ? '#dc2626' : '#2563eb',
+                          color: '#fff', cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+                        }}>
+                          {playingId === zikr.audioId?.toString() ? '⏸' : '🔊'}
+                        </button>
+                      )}
+                      <span style={{ fontSize: 12, fontWeight: 600, color: '#d97706' }}>{zikr.title}</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{
+                        fontSize: 11, padding: '2px 8px', borderRadius: 999,
+                        background: done ? '#10b981' : dark ? '#475569' : '#f1f5f9',
+                        color: done ? '#fff' : muted, fontWeight: 600
+                      }}>{count}/{zikr.count}</span>
+                      <span style={{ color: muted, fontSize: 12 }}>{expanded ? '▲' : '▼'}</span>
+                    </div>
+                  </div>
+                  {expanded && (
+                    <div style={{ padding: '0 16px 16px', borderTop: `1px solid ${border}` }}>
+                      <p style={{
+                        fontFamily: amiri, fontSize: 20, lineHeight: 2.2,
+                        color: dark ? '#e2e8f0' : '#1e293b', margin: '12px 0',
+                        whiteSpace: 'pre-wrap'
+                      }}>{zikr.text}</p>
+                      <button onClick={() => increment(idx)} disabled={done} style={{
+                        width: '100%', padding: 14, borderRadius: 12, border: 'none',
+                        background: done ? '#10b981' : 'linear-gradient(135deg, #d97706, #f59e0b)',
+                        color: '#fff', fontWeight: 700, fontSize: 16, cursor: done ? 'default' : 'pointer',
+                        opacity: done ? 0.7 : 1
+                      }}>
+                        {done ? '✓ أكملت' : '📿 تسبيح'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </>
+      ) : (
+        <div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
+            {duasList.map(dua => (
+              <button key={dua.id} onClick={() => setSelectedDua(dua)} style={{
+                padding: '8px 12px', borderRadius: 999, border: 'none',
+                background: selectedDua.id === dua.id ? '#d97706' : dark ? '#334155' : '#f1f5f9',
+                color: selectedDua.id === dua.id ? '#fff' : muted, fontWeight: 600, fontSize: 12, cursor: 'pointer'
+              }}>{dua.title}</button>
+            ))}
+          </div>
+          <div style={{ background: dark ? '#334155' : 'linear-gradient(135deg, #fffbeb, #fef3c7)', border: '2px solid #d97706', borderRadius: 16, padding: 20 }}>
+            <h3 style={{ color: '#d97706', marginBottom: 12, fontSize: 16, textAlign: 'center' }}>{selectedDua.title}</h3>
+            <p style={{ fontFamily: amiri, fontSize: 20, color: dark ? '#e2e8f0' : '#1e293b', lineHeight: 2.2, textAlign: 'center', margin: '0 0 16px' }}>{selectedDua.text}</p>
+            <button onClick={() => { navigator.clipboard.writeText(selectedDua.text); setCopied(true); setTimeout(() => setCopied(false), 2000) }} style={{
+              width: '100%', padding: 14, borderRadius: 12, border: 'none',
+              background: copied ? '#10b981' : 'linear-gradient(135deg, #d97706, #f59e0b)',
+              color: '#fff', cursor: 'pointer', fontWeight: 700
+            }}>{copied ? '✅ تم النسخ' : '📋 نسخ الدعاء'}</button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Ruqyah Section
+function RuqyahSection() {
+  const [selected, setSelected] = useState(ruqyahData[0])
+  const [playingId, setPlayingId] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
+  const { dark } = useTheme()
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const muted = dark ? '#94a3b8' : '#64748b'
+  const border = dark ? '#334155' : '#e2e8f0'
+
+  const playSurah = (id: string) => {
+    if (audioRef.current) audioRef.current.pause()
+    if (playingId === id) { setPlayingId(null); return }
+
+    const audioMap: Record<string, string> = {
+      'fatiha': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
+      'ayat_kursi': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/255.mp3',
+      'ikhlas': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3',
+      'falak': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3',
+      'nas': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3',
+    }
+
+    const url = audioMap[id]
+    if (url) {
+      const audio = new Audio(url)
+      audioRef.current = audio
+      setPlayingId(id)
+      audio.onended = () => setPlayingId(null)
+      audio.onerror = () => setPlayingId(null)
+      audio.play().catch(() => setPlayingId(null))
+    }
+  }
+
+  return (
+    <div>
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#7c3aed20' : '#faf5ff', color: '#7c3aed', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
+          ✨ الرقية الشرعية
+        </span>
+      </div>
+
+      <div style={{
+        background: dark ? '#4c1d9520' : '#faf5ff', border: `1px solid ${dark ? '#7c3aed40' : '#c4b5fd'}`,
+        borderRadius: 12, padding: 14, marginBottom: 16
+      }}>
+        <p style={{ color: dark ? '#c4b5fd' : '#5b21b6', fontSize: 13, textAlign: 'center', lineHeight: 1.8, fontFamily: amiri, margin: 0 }}>
+          ﴿ وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ ﴾ [الإسراء: 82]
+        </p>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16, maxHeight: 200, overflowY: 'auto' }}>
+        {ruqyahData.map(item => {
+          const isAudioSurah = ['fatiha', 'ayat_kursi', 'ikhlas', 'falak', 'nas'].includes(item.id)
+          return (
+            <div
+              key={item.id}
+              onClick={() => setSelected(item)}
+              style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                padding: '12px 14px', borderRadius: 12, cursor: 'pointer',
+                background: selected.id === item.id ? (dark ? '#4c1d9540' : '#f3e8ff') : bg,
+                border: `1px ${selected.id === item.id ? 'solid #7c3aed' : `solid ${border}`}`,
+                transition: 'all 0.2s'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{
+                  width: 32, height: 32, borderRadius: 8,
+                  background: item.color, color: '#fff',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14
+                }}>📖</div>
+                <div>
+                  <div style={{ fontWeight: 700, color: text, fontSize: 13 }}>{item.title}</div>
+                  <div style={{ fontSize: 11, color: muted }}>{item.source}</div>
+                </div>
+              </div>
+              {isAudioSurah && (
+                <button onClick={e => { e.stopPropagation(); playSurah(item.id) }} style={{
+                  width: 32, height: 32, borderRadius: '50%', border: 'none',
+                  background: playingId === item.id ? '#dc2626' : '#2563eb',
+                  color: '#fff', cursor: 'pointer', fontSize: 12
+                }}>{playingId === item.id ? '⏸' : '▶️'}</button>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      <div style={{ background: dark ? '#334155' : '#fff', border: `2px solid ${selected.color}`, borderRadius: 16, padding: 20 }}>
+        <h3 style={{ color: selected.color, marginBottom: 8, fontSize: 16, textAlign: 'center' }}>{selected.title}</h3>
+        <p style={{ fontSize: 12, color: muted, textAlign: 'center', margin: '0 0 12px' }}>{selected.source}</p>
+        <div style={{ background: dark ? '#1e293b' : '#f8fafc', borderRadius: 12, padding: 16, marginBottom: 16 }}>
+          <p style={{ fontFamily: amiri, fontSize: 18, color: text, lineHeight: 2.4, margin: 0, whiteSpace: 'pre-wrap', textAlign: 'center' }}>{selected.text}</p>
+        </div>
+        <button onClick={() => { navigator.clipboard.writeText(selected.text); setCopied(true); setTimeout(() => setCopied(false), 2000) }} style={{
+          width: '100%', padding: 14, borderRadius: 12, border: 'none',
+          background: copied ? '#10b981' : selected.color, color: '#fff',
+          cursor: 'pointer', fontWeight: 700
+        }}>{copied ? '✅ تم النسخ' : '📋 نسخ الرقية'}</button>
+      </div>
+    </div>
+  )
+}
+
+// Dua Requests
+const KEYS = ['$2a$10$o1kfRBLmEyXVEWiFT3OQyed3IYME4ZKvTEz9hBXbv2PVlWOg4.102']
+const BIN_ID = '6a15d85c0ccfe462544f6061'
+
+type DuaRequestItem = { id: string; name: string; reason: string; prayersCount: number; createdAt: number }
+
+const defaultDuaRequests: DuaRequestItem[] = [
+  { id: 'd1', name: 'والدة أحمد', reason: 'بالشفاء العاجل من المرض', prayersCount: 142, createdAt: Date.now() - 7200000 },
+  { id: 'd2', name: 'محمود عبد السلام', reason: 'بالتوفيق في الامتحانات', prayersCount: 85, createdAt: Date.now() - 10800000 },
+  { id: 'd3', name: 'فاطمة الزهراء', reason: 'بالذرية الصالحة', prayersCount: 230, createdAt: Date.now() - 86400000 },
+]
+
+function DuaRequests() {
+  const [requests, setRequests] = useState<DuaRequestItem[]>(defaultDuaRequests)
+  const [nameInput, setNameInput] = useState('')
+  const [reasonInput, setReasonInput] = useState('')
+  const [showForm, setShowForm] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [prayedFor, setPrayedFor] = useState<Record<string, boolean>>(() => {
+    try { return JSON.parse(localStorage.getItem('prayed_for') || '{}') } catch { return {} }
+  })
+  const [toast, setToast] = useState<string | null>(null)
+  const { dark } = useTheme()
+
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const muted = dark ? '#94a3b8' : '#64748b'
+  const border = dark ? '#334155' : '#e2e8f0'
+
+  useEffect(() => { try { localStorage.setItem('prayed_for', JSON.stringify(prayedFor)) } catch {} }, [prayedFor])
+
+  const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(null), 3000) }
+
+  const getTimeAgo = (ts: number) => {
+    const d = Date.now() - ts
+    const mins = Math.floor(d / 60000)
+    if (mins < 1) return 'الآن'
+    if (mins < 60) return `منذ ${mins} د`
+    const hrs = Math.floor(mins / 60)
+    if (hrs < 24) return `منذ ${hrs} س`
+    return `منذ ${Math.floor(hrs / 24)} ي`
+  }
+
+  const fetchRequests = useCallback(async () => {
+    try {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, { headers: { 'X-Master-Key': KEYS[0] } })
+      if (res.ok) {
+        const data = await res.json()
+        const items: DuaRequestItem[] = data.record?.requests || []
+        if (items.length > 0) setRequests(items.sort((a, b) => b.createdAt - a.createdAt).slice(0, 50))
+      }
+    } catch { }
+  }, [])
+
+  useEffect(() => { fetchRequests(); const i = setInterval(fetchRequests, 20000); return () => clearInterval(i) }, [fetchRequests])
+
+  const saveRequests = async (newReqs: DuaRequestItem[]) => {
+    setRequests(newReqs)
+    try {
+      await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'X-Master-Key': KEYS[0] },
+        body: JSON.stringify({ requests: newReqs })
+      })
+    } catch { }
+  }
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!nameInput.trim() || !reasonInput.trim()) return
+    setSubmitting(true)
+    const item: DuaRequestItem = { id: Date.now().toString(36) + Math.random().toString(36).substr(2, 6), name: nameInput, reason: reasonInput, prayersCount: 0, createdAt: Date.now() }
+    await saveRequests([item, ...requests].slice(0, 50))
+    setNameInput(''); setReasonInput(''); setShowForm(false); setSubmitting(false)
+    showToast('تمت إضافة طلبك بنجاح! 🤲')
+  }
+
+  const handlePray = async (id: string) => {
+    if (prayedFor[id]) return
+    setPrayedFor({ ...prayedFor, [id]: true })
+    await saveRequests(requests.map(r => r.id === id ? { ...r, prayersCount: r.prayersCount + 1 } : r))
+    showToast('تقبل الله منك! 🤲')
+  }
+
+  return (
+    <div>
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#04785720' : '#f0fdf4', color: '#047857', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
+          🤲 ادعوا لي بظهر الغيب
+        </span>
+      </div>
+
+      <div style={{ background: dark ? '#064e3b' : '#ecfdf5', border: '1px solid #6ee7b7', borderRadius: 12, padding: 12, marginBottom: 16 }}>
+        <p style={{ color: dark ? '#6ee7b7' : '#065f46', fontSize: 12, textAlign: 'center', lineHeight: 1.8, fontFamily: amiri, margin: 0 }}>
+          ❝ دعوة المسلم لأخيه بظهر الغيب مستجابة، عند رأسه ملك موكل كلما دعا لأخيه بخير، قال الملك: آمين ولك بالمثل ❞
+        </p>
+      </div>
+
+      {!showForm ? (
+        <button onClick={() => setShowForm(true)} style={{
+          width: '100%', padding: 14, borderRadius: 12, border: 'none',
+          background: 'linear-gradient(135deg, #059669, #047857)', color: '#fff',
+          fontWeight: 700, fontSize: 15, cursor: 'pointer', marginBottom: 16, boxShadow: '0 4px 12px rgba(5,150,105,0.3)'
+        }}>✍️ اطلب من إخوانك الدعاء</button>
+      ) : (
+        <form onSubmit={handleAdd} style={{ background: bg, border: '2px solid #10b981', borderRadius: 16, padding: 16, marginBottom: 16 }}>
+          <h4 style={{ color: '#047857', marginBottom: 12, fontSize: 15 }}>🤲 طلب دعاء جديد</h4>
+          <input value={nameInput} onChange={e => setNameInput(e.target.value)} placeholder="الاسم (والدي، أختي...)" maxLength={50} style={{
+            width: '100%', padding: '10px 12px', borderRadius: 8, border: `1px solid ${border}`,
+            fontSize: 14, background: bg, color: text, marginBottom: 10, boxSizing: 'border-box'
+          }} required />
+          <textarea value={reasonInput} onChange={e => setReasonInput(e.target.value)} placeholder="الدعاء المطلوب..." rows={5} maxLength={500} style={{
+            width: '100%', padding: '10px 12px', borderRadius: 8, border: `1px solid ${border}`,
+            fontSize: 14, background: bg, color: text, resize: 'vertical', fontFamily: cairo, marginBottom: 12, boxSizing: 'border-box'
+          }} required />
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button type="submit" disabled={submitting} style={{
+              flex: 1, padding: '10px 16px', borderRadius: 8, border: 'none',
+              background: submitting ? '#94a3b8' : '#059669', color: '#fff', fontWeight: 700, cursor: submitting ? 'wait' : 'pointer'
+            }}>{submitting ? '⏳...' : '✓ نشر'}</button>
+            <button type="button" onClick={() => setShowForm(false)} style={{
+              padding: '10px 16px', borderRadius: 8, border: `1px solid ${border}`,
+              background: bg, color: muted, fontWeight: 600, cursor: 'pointer'
+            }}>إلغاء</button>
+          </div>
+        </form>
+      )}
+
+      <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
+        <div style={{ flex: 1, background: dark ? '#064e3b' : '#f0fdf4', borderRadius: 12, padding: 12, textAlign: 'center' }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#059669' }}>{requests.length}</div>
+          <div style={{ fontSize: 11, color: '#065f46' }}>طلب</div>
+        </div>
+        <div style={{ flex: 1, background: dark ? '#1e3a5f' : '#eff6ff', borderRadius: 12, padding: 12, textAlign: 'center' }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#2563eb' }}>{requests.reduce((s, r) => s + r.prayersCount, 0)}</div>
+          <div style={{ fontSize: 11, color: '#1e40af' }}>دعوة</div>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {requests.map(req => {
+          const prayed = prayedFor[req.id]
+          return (
+            <div key={req.id} style={{
+              background: bg, border: prayed ? '2px solid #10b981' : `1px solid ${border}`,
+              borderRadius: 14, padding: 14
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(135deg, #10b981, #059669)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12 }}>🙏</span>
+                  <span style={{ fontWeight: 700, color: text, fontSize: 14 }}>{req.name}</span>
+                </div>
+                <span style={{ fontSize: 10, color: muted }}>{getTimeAgo(req.createdAt)}</span>
+              </div>
+              <p style={{ color: dark ? '#cbd5e1' : '#334155', fontSize: 13, lineHeight: 1.7, background: dark ? '#0f172a' : '#f8fafc', padding: '10px 12px', borderRadius: 8, fontFamily: amiri, margin: '0 0 10px 0' }}>{req.reason}</p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: 12, color: muted }}>🤲 <strong style={{ color: '#059669' }}>{req.prayersCount}</strong> دعوا له</span>
+                <button onClick={() => handlePray(req.id)} disabled={prayed} style={{
+                  padding: '8px 14px', borderRadius: 8, border: 'none',
+                  background: prayed ? '#ecfdf5' : 'linear-gradient(135deg, #059669, #047857)',
+                  color: prayed ? '#10b981' : '#fff', fontWeight: 700, fontSize: 12, cursor: prayed ? 'default' : 'pointer'
+                }}>{prayed ? '✓ دعوت' : '🤲 ادعُ له'}</button>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      <button onClick={() => { fetchRequests(); showToast('تم التحديث') }} style={{
+        width: '100%', marginTop: 16, padding: 12, borderRadius: 10,
+        border: `1px solid ${border}`, background: bg, color: '#059669', fontWeight: 600, fontSize: 13, cursor: 'pointer'
+      }}>🔄 تحديث</button>
+
+      {toast && (
+        <div style={{
+          position: 'fixed', bottom: 32, left: '50%', transform: 'translateX(-50%)',
+          background: '#047857', color: '#fff', padding: '12px 24px', borderRadius: 999,
+          fontSize: 14, fontWeight: 700, boxShadow: '0 10px 25px rgba(4,120,87,0.4)', zIndex: 100
+        }}>{toast}</div>
+      )}
+    </div>
+  )
+}
+
+// Mushaf Reader
 const TOTAL_PAGES = 604
-
-type PageAyah = {
-  number: number
-  numberInSurah: number
-  text: string
-  surah: { number: number; name: string }
-}
-
 function MushafReader() {
   const [pageNum, setPageNum] = useState(1)
   const [pageData, setPageData] = useState<PageAyah[]>([])
   const [loading, setLoading] = useState(false)
   const [selectedAyah, setSelectedAyah] = useState<PageAyah | null>(null)
-  const [tafseer, setTafseer] = useState<string>('')
+  const [tafseer, setTafseer] = useState('')
   const [loadingTafseer, setLoadingTafseer] = useState(false)
   const [selectedReciter, setSelectedReciter] = useState(reciters[0])
-  const [, setIsPlaying] = useState(false)
   const [playingAyah, setPlayingAyah] = useState<number | null>(null)
-  const [showReciterList, setShowReciterList] = useState(false)
-  const [surahAudioPlaying, setSurahAudioPlaying] = useState(false)
+  const [showReciters, setShowReciters] = useState(false)
+  const [surahPlaying, setSurahPlaying] = useState(false)
+  const { dark } = useTheme()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const surahAudioRef = useRef<HTMLAudioElement | null>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
+
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const border = dark ? '#334155' : '#e2e8f0'
 
   useEffect(() => {
-    setLoading(true)
-    setSelectedAyah(null)
-    setTafseer('')
+    setLoading(true); setSelectedAyah(null); setTafseer('')
     fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`)
-      .then(r => r.json())
-      .then(d => {
-        if (d.code === 200) setPageData(d.data.ayahs)
-        setLoading(false)
-      })
+      .then(r => r.json()).then(d => { if (d.code === 200) setPageData(d.data.ayahs); setLoading(false) })
       .catch(() => setLoading(false))
   }, [pageNum])
 
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.pause()
-      setPlayingAyah(null)
-      setIsPlaying(false)
-    }
-    if (surahAudioRef.current) {
-      surahAudioRef.current.pause()
-      setSurahAudioPlaying(false)
-    }
+    if (audioRef.current) { audioRef.current.pause(); setPlayingAyah(null) }
+    if (surahAudioRef.current) { surahAudioRef.current.pause(); setSurahPlaying(false) }
   }, [pageNum])
 
   const loadTafseer = async (ayah: PageAyah) => {
-    setSelectedAyah(ayah)
-    setLoadingTafseer(true)
+    setSelectedAyah(ayah); setLoadingTafseer(true)
     try {
       const r = await fetch(`https://api.alquran.cloud/v1/ayah/${ayah.number}/ar.muyassar`)
       const d = await r.json()
-      if (d.code === 200 && d.data?.text) {
-        setTafseer(d.data.text)
-      } else {
-        setTafseer('تعذر تحميل التفسير')
-      }
-    } catch {
-      setTafseer('تعذر تحميل التفسير')
-    }
+      setTafseer(d.code === 200 ? d.data?.text : 'تعذر تحميل التفسير')
+    } catch { setTafseer('تعذر تحميل التفسير') }
     setLoadingTafseer(false)
   }
 
   const playAyah = async (ayah: PageAyah) => {
-    if (audioRef.current) {
-      audioRef.current.pause()
-    }
-
-    if (playingAyah === ayah.number) {
-      setPlayingAyah(null)
-      setIsPlaying(false)
-      return
-    }
-
-    const surahStr = ayah.surah.number.toString().padStart(3, '0')
-    const ayahStr = ayah.numberInSurah.toString().padStart(3, '0')
-    const audioUrl = `https://everyayah.com/data/${selectedReciter.folder}/${surahStr}${ayahStr}.mp3`
-    
-    audioRef.current = new Audio(audioUrl)
-    setPlayingAyah(ayah.number)
-    setIsPlaying(true)
-
-    audioRef.current.onended = () => {
-      setPlayingAyah(null)
-      setIsPlaying(false)
-    }
-    audioRef.current.onerror = () => {
-      setPlayingAyah(null)
-      setIsPlaying(false)
-    }
-
-    try {
-      await audioRef.current.play()
-    } catch {
-      setPlayingAyah(null)
-      setIsPlaying(false)
-    }
+    if (audioRef.current) audioRef.current.pause()
+    if (playingAyah === ayah.number) { setPlayingAyah(null); return }
+    const s = ayah.surah.number.toString().padStart(3, '0')
+    const a = ayah.numberInSurah.toString().padStart(3, '0')
+    const audio = new Audio(`https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`)
+    audioRef.current = audio; setPlayingAyah(ayah.number)
+    audio.onended = () => setPlayingAyah(null); audio.onerror = () => setPlayingAyah(null)
+    audio.play().catch(() => setPlayingAyah(null))
   }
 
-  const playSurah = async (surahNum: number) => {
-    if (surahAudioRef.current) {
-      surahAudioRef.current.pause()
-    }
-
-    if (surahAudioPlaying) {
-      setSurahAudioPlaying(false)
-      return
-    }
-
-    const audioUrl = `https://cdn.islamic.network/quran/audio-surah/128/${selectedReciter.surahEdition}/${surahNum}.mp3`
-    
-    surahAudioRef.current = new Audio(audioUrl)
-    setSurahAudioPlaying(true)
-
-    surahAudioRef.current.onended = () => setSurahAudioPlaying(false)
-    surahAudioRef.current.onerror = () => setSurahAudioPlaying(false)
-
-    try {
-      await surahAudioRef.current.play()
-    } catch {
-      setSurahAudioPlaying(false)
-    }
+  const playSurah = async (num: number) => {
+    if (surahAudioRef.current) surahAudioRef.current.pause()
+    if (surahPlaying) { setSurahPlaying(false); return }
+    const audio = new Audio(`${selectedReciter.server}/${num.toString().padStart(3, '0')}.mp3`)
+    surahAudioRef.current = audio; setSurahPlaying(true)
+    audio.onended = () => setSurahPlaying(false); audio.onerror = () => setSurahPlaying(false)
+    audio.play().catch(() => setSurahPlaying(false))
   }
 
   const groupedBySurah = pageData.reduce<{ surahNum: number; surahName: string; ayahs: PageAyah[] }[]>((acc, ayah) => {
     const last = acc[acc.length - 1]
-    if (!last || last.surahNum !== ayah.surah.number) {
-      acc.push({ surahNum: ayah.surah.number, surahName: ayah.surah.name, ayahs: [ayah] })
-    } else {
-      last.ayahs.push(ayah)
-    }
+    if (!last || last.surahNum !== ayah.surah.number) acc.push({ surahNum: ayah.surah.number, surahName: ayah.surah.name, ayahs: [ayah] })
+    else last.ayahs.push(ayah)
     return acc
   }, [])
 
-  const toArabicNumber = (num: number) => {
-    const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']
-    return num.toString().split('').map(d => arabicNums[parseInt(d)]).join('')
-  }
+  const toAr = (n: number) => n.toString().split('').map(d => ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'][parseInt(d)]).join('')
 
   return (
-    <div ref={containerRef}>
+    <div>
       <div style={{ textAlign: 'center', marginBottom: 16 }}>
-        <span style={styles.badge('#eff6ff', '#1d4ed8')}>📖 المصحف الشريف</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#2563eb20' : '#eff6ff', color: '#2563eb', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>📖 المصحف الشريف</span>
       </div>
 
       <div style={{ marginBottom: 16 }}>
-        <button
-          onClick={() => setShowReciterList(!showReciterList)}
-          style={{
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '12px 16px',
-            background: 'linear-gradient(135deg, #1e40af, #3b82f6)',
-            border: 'none',
-            borderRadius: 12,
-            cursor: 'pointer',
-            color: '#fff'
-          }}
-        >
+        <button onClick={() => setShowReciters(!showReciters)} style={{
+          width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          padding: '12px 16px', background: 'linear-gradient(135deg, #1e40af, #3b82f6)',
+          border: 'none', borderRadius: 12, cursor: 'pointer', color: '#fff'
+        }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 20 }}>🎙️</span>
+            <span style={{ fontSize: 18 }}>🎙️</span>
             <span style={{ fontWeight: 600 }}>{selectedReciter.name}</span>
           </div>
-          <span>{showReciterList ? '▲' : '▼'}</span>
+          <span>{showReciters ? '▲' : '▼'}</span>
         </button>
-
-        {showReciterList && (
-          <div style={{ 
-            marginTop: 8, 
-            background: '#fff', 
-            borderRadius: 12, 
-            border: '1px solid #e2e8f0',
-            overflow: 'hidden',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-          }}>
+        {showReciters && (
+          <div style={{ marginTop: 8, background: bg, borderRadius: 12, border: `1px solid ${border}`, overflow: 'hidden', maxHeight: 200, overflowY: 'auto' }}>
             {reciters.map(r => (
-              <button
-                key={r.id}
-                onClick={() => { setSelectedReciter(r); setShowReciterList(false) }}
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  border: 'none',
-                  borderBottom: '1px solid #f1f5f9',
-                  background: selectedReciter.id === r.id ? '#eff6ff' : '#fff',
-                  cursor: 'pointer',
-                  textAlign: 'right',
-                  fontWeight: selectedReciter.id === r.id ? 700 : 400,
-                  color: selectedReciter.id === r.id ? '#1d4ed8' : '#374151',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8
-                }}
-              >
-                {selectedReciter.id === r.id && <span>✓</span>}
-                {r.name}
-              </button>
+              <button key={r.id} onClick={() => { setSelectedReciter(r); setShowReciters(false) }} style={{
+                width: '100%', padding: '12px 16px', border: 'none', borderBottom: `1px solid ${border}`,
+                background: selectedReciter.id === r.id ? (dark ? '#1e3a5f' : '#eff6ff') : bg,
+                cursor: 'pointer', textAlign: 'right', fontWeight: selectedReciter.id === r.id ? 700 : 400,
+                color: selectedReciter.id === r.id ? '#2563eb' : text
+              }}>{selectedReciter.id === r.id && '✓ '}{r.name}</button>
             ))}
           </div>
         )}
       </div>
 
-      <div style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        gap: 8, 
-        marginBottom: 16,
-        background: '#f8fafc',
-        padding: 8,
-        borderRadius: 12
-      }}>
-        <button
-          onClick={() => setPageNum(p => Math.max(1, p - 1))}
-          disabled={pageNum === 1}
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 10,
-            border: 'none',
-            background: '#2563eb',
-            color: '#fff',
-            fontSize: 18,
-            cursor: 'pointer',
-            opacity: pageNum === 1 ? 0.3 : 1
-          }}
-        >
-          →
-        </button>
-
-        <div style={{ 
-          flex: 1, 
-          textAlign: 'center',
-          background: 'linear-gradient(135deg, #fef3c7, #fde68a)',
-          padding: '10px 16px',
-          borderRadius: 10,
-          border: '2px solid #d97706'
-        }}>
-          <div style={{ fontSize: 12, color: '#92400e' }}>الصفحة</div>
-          <div style={{ fontSize: 24, fontWeight: 700, color: '#78350f', fontFamily: amiri }}>
-            {toArabicNumber(pageNum)}
-          </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16, background: dark ? '#334155' : '#f8fafc', padding: 8, borderRadius: 12 }}>
+        <button onClick={() => setPageNum(p => Math.max(1, p - 1))} disabled={pageNum === 1} style={{ width: 40, height: 40, borderRadius: 10, border: 'none', background: '#2563eb', color: '#fff', fontSize: 16, cursor: 'pointer', opacity: pageNum === 1 ? 0.3 : 1 }}>→</button>
+        <div style={{ flex: 1, textAlign: 'center', background: 'linear-gradient(135deg, #fef3c7, #fde68a)', padding: '8px 16px', borderRadius: 10, border: '2px solid #d97706' }}>
+          <div style={{ fontSize: 10, color: '#92400e' }}>الصفحة</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: '#78350f', fontFamily: amiri }}>{toAr(pageNum)}</div>
         </div>
-
-        <button
-          onClick={() => setPageNum(p => Math.min(TOTAL_PAGES, p + 1))}
-          disabled={pageNum === TOTAL_PAGES}
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 10,
-            border: 'none',
-            background: '#2563eb',
-            color: '#fff',
-            fontSize: 18,
-            cursor: 'pointer',
-            opacity: pageNum === TOTAL_PAGES ? 0.3 : 1
-          }}
-        >
-          ←
-        </button>
+        <button onClick={() => setPageNum(p => Math.min(TOTAL_PAGES, p + 1))} disabled={pageNum === TOTAL_PAGES} style={{ width: 40, height: 40, borderRadius: 10, border: 'none', background: '#2563eb', color: '#fff', fontSize: 16, cursor: 'pointer', opacity: pageNum === TOTAL_PAGES ? 0.3 : 1 }}>←</button>
       </div>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
-        <input
-          type="number"
-          min={1}
-          max={604}
-          placeholder="رقم الصفحة..."
-          style={{
-            flex: 1,
-            padding: '10px 14px',
-            borderRadius: 10,
-            border: '1px solid #e2e8f0',
-            fontSize: 14,
-            textAlign: 'center'
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              const val = parseInt((e.target as HTMLInputElement).value)
-              if (val >= 1 && val <= 604) {
-                setPageNum(val);
-                (e.target as HTMLInputElement).value = ''
-              }
-            }
-          }}
-        />
-        <select
-          onChange={(e) => {
-            const idx = parseInt(e.target.value)
-            const surahPages = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,392,399,404,411,415,418,428,434,440,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604]
-            if (idx >= 0 && idx < surahPages.length) {
-              setPageNum(surahPages[idx])
-            }
-          }}
-          style={{
-            padding: '10px 14px',
-            borderRadius: 10,
-            border: '1px solid #e2e8f0',
-            fontSize: 13,
-            background: '#fff',
-            cursor: 'pointer'
-          }}
-        >
+        <input type="number" min={1} max={604} placeholder="رقم الصفحة..." onKeyDown={e => { if (e.key === 'Enter') { const v = parseInt((e.target as HTMLInputElement).value); if (v >= 1 && v <= 604) { setPageNum(v); (e.target as HTMLInputElement).value = '' } } }} style={{ flex: 1, padding: '10px 14px', borderRadius: 10, border: `1px solid ${border}`, fontSize: 14, textAlign: 'center', background: bg, color: text }} />
+        <select onChange={e => { const i = parseInt(e.target.value); const p = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,392,399,404,411,415,418,428,434,440,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604]; if (i >= 0 && i < p.length) setPageNum(p[i]) }} style={{ padding: '10px 14px', borderRadius: 10, border: `1px solid ${border}`, fontSize: 13, background: bg, color: text, cursor: 'pointer' }}>
           <option value="">اختر سورة...</option>
-          {surahNames.map((name, i) => (
-            <option key={i} value={i}>{i + 1}. {name}</option>
-          ))}
+          {surahNames.map((n, i) => <option key={i} value={i}>{i+1}. {n}</option>)}
         </select>
       </div>
 
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
-          <div style={{
-            width: 50,
-            height: 50,
-            border: '4px solid #fde68a',
-            borderTop: '4px solid #d97706',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite',
-            margin: '0 auto 16px'
-          }} />
-          <p style={{ color: '#92400e' }}>جاري تحميل الصفحة...</p>
+          <div style={{ width: 50, height: 50, border: '4px solid #fde68a', borderTop: '4px solid #d97706', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
+          <p style={{ color: '#92400e' }}>جاري التحميل...</p>
         </div>
       ) : (
-        <div style={{
-          background: 'linear-gradient(135deg, #fffbeb, #fef3c7)',
-          border: '3px solid #d97706',
-          borderRadius: 16,
-          padding: 20,
-          minHeight: 400,
-          boxShadow: 'inset 0 0 30px rgba(217, 119, 6, 0.1), 0 10px 30px rgba(0,0,0,0.1)'
-        }}>
-          <div style={{
-            textAlign: 'center',
-            marginBottom: 16,
-            padding: '8px 0',
-            borderBottom: '2px solid #d97706',
-            borderTop: '2px solid #d97706'
-          }}>
-            <span style={{ color: '#92400e', fontSize: 24 }}>۞</span>
-          </div>
-
-          {groupedBySurah.map((group, groupIdx) => (
-            <div key={groupIdx} style={{ marginBottom: 20 }}>
+        <div style={{ background: dark ? '#292524' : 'linear-gradient(135deg, #fffbeb, #fef3c7)', border: `3px solid ${dark ? '#78350f' : '#d97706'}`, borderRadius: 16, padding: 20, minHeight: 300, boxShadow: 'inset 0 0 30px rgba(217,119,6,0.1)' }}>
+          {groupedBySurah.map((group, gi) => (
+            <div key={gi} style={{ marginBottom: 20 }}>
               {group.ayahs[0].numberInSurah === 1 && (
                 <>
-                  <div style={{
-                    background: 'linear-gradient(135deg, #1e40af, #3b82f6)',
-                    borderRadius: 12,
-                    padding: '12px 20px',
-                    marginBottom: 12,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between'
-                  }}>
+                  <div style={{ background: 'linear-gradient(135deg, #1e40af, #3b82f6)', borderRadius: 12, padding: '10px 16px', marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <div style={{
-                        width: 36,
-                        height: 36,
-                        background: 'rgba(255,255,255,0.2)',
-                        borderRadius: 8,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#fff',
-                        fontWeight: 700
-                      }}>
-                        {group.surahNum}
-                      </div>
-                      <span style={{ 
-                        fontFamily: amiri, 
-                        fontSize: 22, 
-                        color: '#fff', 
-                        fontWeight: 700 
-                      }}>
-                        سورة {group.surahName}
-                      </span>
+                      <div style={{ width: 32, height: 32, background: 'rgba(255,255,255,0.2)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: 14 }}>{group.surahNum}</div>
+                      <span style={{ fontFamily: amiri, fontSize: 20, color: '#fff', fontWeight: 700 }}>سورة {group.surahName}</span>
                     </div>
-                    <button
-                      onClick={() => playSurah(group.surahNum)}
-                      style={{
-                        padding: '8px 16px',
-                        borderRadius: 8,
-                        border: 'none',
-                        background: surahAudioPlaying ? '#dc2626' : 'rgba(255,255,255,0.2)',
-                        color: '#fff',
-                        cursor: 'pointer',
-                        fontWeight: 600,
-                        fontSize: 12
-                      }}
-                    >
-                      {surahAudioPlaying ? '⏹ إيقاف' : '▶️ تشغيل السورة'}
+                    <button onClick={() => playSurah(group.surahNum)} style={{ padding: '6px 12px', borderRadius: 8, border: 'none', background: surahPlaying ? '#dc2626' : 'rgba(255,255,255,0.2)', color: '#fff', cursor: 'pointer', fontWeight: 600, fontSize: 11 }}>
+                      {surahPlaying ? '⏹' : '▶️'}
                     </button>
                   </div>
-
                   {group.surahNum !== 9 && group.surahNum !== 1 && (
-                    <div style={{
-                      textAlign: 'center',
-                      padding: '12px 0',
-                      marginBottom: 12
-                    }}>
-                      <span style={{ 
-                        fontFamily: amiri, 
-                        fontSize: 26, 
-                        color: '#1e40af' 
-                      }}>
-                        بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
-                      </span>
+                    <div style={{ textAlign: 'center', padding: '10px 0', marginBottom: 10 }}>
+                      <span style={{ fontFamily: amiri, fontSize: 24, color: dark ? '#fcd34d' : '#1e40af' }}>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span>
                     </div>
                   )}
                 </>
               )}
-
-              <div style={{
-                fontFamily: amiri,
-                fontSize: 26,
-                lineHeight: 2.4,
-                textAlign: 'justify',
-                color: '#1e293b',
-                direction: 'rtl'
-              }}>
-                {group.ayahs.map((ayah, ayahIdx) => (
-                  <span key={ayahIdx}>
-                    <span
-                      onClick={() => loadTafseer(ayah)}
-                      style={{
-                        cursor: 'pointer',
-                        padding: '4px 2px',
-                        borderRadius: 4,
-                        background: selectedAyah?.number === ayah.number ? '#bfdbfe' : 'transparent',
-                        transition: 'background 0.2s'
-                      }}
-                    >
-                      {ayah.text}
-                    </span>
-                    <span 
-                      onClick={() => playAyah(ayah)}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: 30,
-                        height: 30,
-                        background: playingAyah === ayah.number 
-                          ? 'linear-gradient(135deg, #dc2626, #ef4444)' 
-                          : 'linear-gradient(135deg, #d97706, #f59e0b)',
-                        borderRadius: '50%',
-                        margin: '0 4px',
-                        cursor: 'pointer',
-                        fontSize: 14,
-                        color: '#fff',
-                        fontWeight: 700,
-                        verticalAlign: 'middle',
-                        boxShadow: '0 2px 6px rgba(217,119,6,0.4)'
-                      }}
-                    >
-                      {playingAyah === ayah.number ? '⏸' : toArabicNumber(ayah.numberInSurah)}
+              <div style={{ fontFamily: amiri, fontSize: 24, lineHeight: 2.4, textAlign: 'justify', color: dark ? '#fef3c7' : '#1e293b', direction: 'rtl' }}>
+                {group.ayahs.map((ayah, ai) => (
+                  <span key={ai}>
+                    <span onClick={() => loadTafseer(ayah)} style={{ cursor: 'pointer', padding: '2px', borderRadius: 4, background: selectedAyah?.number === ayah.number ? '#bfdbfe' : 'transparent' }}>{ayah.text}</span>
+                    <span onClick={() => playAyah(ayah)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, background: playingAyah === ayah.number ? '#dc2626' : 'linear-gradient(135deg, #d97706, #f59e0b)', borderRadius: '50%', margin: '0 3px', cursor: 'pointer', fontSize: 12, color: '#fff', fontWeight: 700, verticalAlign: 'middle' }}>
+                      {playingAyah === ayah.number ? '⏸' : toAr(ayah.numberInSurah)}
                     </span>
                   </span>
                 ))}
               </div>
             </div>
           ))}
-
-          <div style={{
-            textAlign: 'center',
-            marginTop: 16,
-            padding: '8px 0',
-            borderBottom: '2px solid #d97706',
-            borderTop: '2px solid #d97706'
-          }}>
-            <span style={{ color: '#92400e', fontSize: 24 }}>۞</span>
-          </div>
         </div>
       )}
 
       {selectedAyah && (
-        <div style={{
-          marginTop: 16,
-          background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)',
-          border: '2px solid #10b981',
-          borderRadius: 16,
-          padding: 20,
-          animation: 'fadeIn 0.3s'
-        }}>
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'space-between', 
-            alignItems: 'center',
-            marginBottom: 12
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 20 }}>📜</span>
-              <span style={{ fontWeight: 700, color: '#065f46' }}>
-                التفسير الميسر - {selectedAyah.surah.name} ({selectedAyah.numberInSurah})
-              </span>
-            </div>
-            <button
-              onClick={() => setSelectedAyah(null)}
-              style={{
-                width: 32,
-                height: 32,
-                borderRadius: 8,
-                border: 'none',
-                background: '#fef2f2',
-                color: '#dc2626',
-                cursor: 'pointer',
-                fontWeight: 700
-              }}
-            >
-              ✕
-            </button>
+        <div style={{ marginTop: 16, background: dark ? '#1a4731' : '#ecfdf5', border: '2px solid #10b981', borderRadius: 16, padding: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+            <span style={{ fontWeight: 700, color: '#065f46' }}>📜 التفسير</span>
+            <button onClick={() => setSelectedAyah(null)} style={{ width: 28, height: 28, borderRadius: 6, border: 'none', background: '#fef2f2', color: '#dc2626', cursor: 'pointer', fontWeight: 700 }}>✕</button>
           </div>
-
-          <div style={{
-            background: '#fff',
-            borderRadius: 12,
-            padding: 16,
-            marginBottom: 12
-          }}>
-            <p style={{ 
-              fontFamily: amiri, 
-              fontSize: 20, 
-              color: '#1e40af',
-              lineHeight: 2,
-              marginBottom: 12
-            }}>
-              {selectedAyah.text}
-            </p>
+          <div style={{ background: dark ? '#0f172a' : '#fff', borderRadius: 12, padding: 14, marginBottom: 12 }}>
+            <p style={{ fontFamily: amiri, fontSize: 18, color: dark ? '#bfdbfe' : '#1e40af', lineHeight: 2, margin: 0 }}>{selectedAyah.text}</p>
           </div>
-
-          {loadingTafseer ? (
-            <p style={{ color: '#065f46', textAlign: 'center' }}>⏳ جاري تحميل التفسير...</p>
-          ) : (
-            <p style={{ 
-              fontFamily: amiri, 
-              fontSize: 16, 
-              color: '#374151',
-              lineHeight: 2
-            }}>
-              {tafseer}
-            </p>
-          )}
-
-          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-            <button
-              onClick={() => playAyah(selectedAyah)}
-              style={{
-                flex: 1,
-                padding: '10px 16px',
-                borderRadius: 10,
-                border: 'none',
-                background: playingAyah === selectedAyah.number ? '#dc2626' : '#2563eb',
-                color: '#fff',
-                cursor: 'pointer',
-                fontWeight: 600
-              }}
-            >
-              {playingAyah === selectedAyah.number ? '⏹ إيقاف' : '🔊 استماع للآية'}
-            </button>
-          </div>
+          {loadingTafseer ? <p style={{ color: '#065f46', textAlign: 'center' }}>⏳ جاري التحميل...</p> : <p style={{ fontFamily: amiri, fontSize: 15, color: dark ? '#d1d5db' : '#374151', lineHeight: 2, margin: 0 }}>{tafseer}</p>}
+          <button onClick={() => playAyah(selectedAyah)} style={{ width: '100%', marginTop: 12, padding: 10, borderRadius: 10, border: 'none', background: playingAyah === selectedAyah.number ? '#dc2626' : '#2563eb', color: '#fff', cursor: 'pointer', fontWeight: 600 }}>
+            {playingAyah === selectedAyah.number ? '⏹ إيقاف' : '🔊 استماع'}
+          </button>
         </div>
       )}
 
       <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
-        <button
-          onClick={() => setPageNum(p => Math.max(1, p - 1))}
-          disabled={pageNum === 1}
-          style={{
-            flex: 1,
-            padding: 14,
-            borderRadius: 12,
-            border: 'none',
-            background: '#2563eb',
-            color: '#fff',
-            cursor: 'pointer',
-            fontWeight: 700,
-            opacity: pageNum === 1 ? 0.3 : 1
-          }}
-        >
-          → الصفحة السابقة
-        </button>
-        <button
-          onClick={() => setPageNum(p => Math.min(TOTAL_PAGES, p + 1))}
-          disabled={pageNum === TOTAL_PAGES}
-          style={{
-            flex: 1,
-            padding: 14,
-            borderRadius: 12,
-            border: 'none',
-            background: '#2563eb',
-            color: '#fff',
-            cursor: 'pointer',
-            fontWeight: 700,
-            opacity: pageNum === TOTAL_PAGES ? 0.3 : 1
-          }}
-        >
-          الصفحة التالية ←
-        </button>
+        <button onClick={() => setPageNum(p => Math.max(1, p - 1))} disabled={pageNum === 1} style={{ flex: 1, padding: 14, borderRadius: 12, border: 'none', background: '#2563eb', color: '#fff', cursor: 'pointer', fontWeight: 700, opacity: pageNum === 1 ? 0.3 : 1 }}>→ السابقة</button>
+        <button onClick={() => setPageNum(p => Math.min(TOTAL_PAGES, p + 1))} disabled={pageNum === TOTAL_PAGES} style={{ flex: 1, padding: 14, borderRadius: 12, border: 'none', background: '#2563eb', color: '#fff', cursor: 'pointer', fontWeight: 700, opacity: pageNum === TOTAL_PAGES ? 0.3 : 1 }}>التالية ←</button>
       </div>
     </div>
   )
 }
 
-// ========== Azkar & Dua Section ==========
-function AzkarDua() {
-  const [activeTab, setActiveTab] = useState<'azkar' | 'dua'>('azkar')
-  const [playingAudio, setPlayingAudio] = useState<string | null>(null)
-  const [selectedDua, setSelectedDua] = useState(duasList[0])
-  const audioRef = useRef<HTMLAudioElement | null>(null)
-
-  const playAudio = (url: string, id: string) => {
-    if (audioRef.current) {
-      audioRef.current.pause()
-    }
-
-    if (playingAudio === id) {
-      setPlayingAudio(null)
-      return
-    }
-
-    audioRef.current = new Audio(url)
-    setPlayingAudio(id)
-
-    audioRef.current.onended = () => setPlayingAudio(null)
-    audioRef.current.onerror = () => {
-      setPlayingAudio(null)
-    }
-
-    audioRef.current.play().catch(() => setPlayingAudio(null))
-  }
-
-  const stopAudio = () => {
-    if (audioRef.current) {
-      audioRef.current.pause()
-      setPlayingAudio(null)
-    }
-  }
-
-  return (
-    <div>
-      <div style={{ textAlign: 'center', marginBottom: 20 }}>
-        <span style={styles.badge('#fef3c7', '#d97706')}>🤲 الأذكار والأدعية</span>
-      </div>
-
-      <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
-        <button
-          onClick={() => { setActiveTab('azkar'); stopAudio() }}
-          style={{
-            flex: 1,
-            padding: 12,
-            borderRadius: 12,
-            border: 'none',
-            background: activeTab === 'azkar' ? '#d97706' : '#f1f5f9',
-            color: activeTab === 'azkar' ? '#fff' : '#374151',
-            fontWeight: 700,
-            cursor: 'pointer'
-          }}
-        >
-          📿 الأذكار
-        </button>
-        <button
-          onClick={() => { setActiveTab('dua'); stopAudio() }}
-          style={{
-            flex: 1,
-            padding: 12,
-            borderRadius: 12,
-            border: 'none',
-            background: activeTab === 'dua' ? '#d97706' : '#f1f5f9',
-            color: activeTab === 'dua' ? '#fff' : '#374151',
-            fontWeight: 700,
-            cursor: 'pointer'
-          }}
-        >
-          🤲 الأدعية
-        </button>
-      </div>
-
-      {activeTab === 'azkar' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {azkarCategories.map(cat => (
-            <div
-              key={cat.id}
-              style={{
-                background: `linear-gradient(135deg, ${cat.color}15, ${cat.color}08)`,
-                border: `2px solid ${cat.color}40`,
-                borderRadius: 16,
-                padding: 16,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ fontSize: 32 }}>{cat.icon}</span>
-                <span style={{ fontWeight: 700, color: cat.color, fontSize: 16 }}>{cat.name}</span>
-              </div>
-              <button
-                onClick={() => playAudio(cat.audioUrl, cat.id)}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: 10,
-                  border: 'none',
-                  background: playingAudio === cat.id ? '#dc2626' : cat.color,
-                  color: '#fff',
-                  cursor: 'pointer',
-                  fontWeight: 700,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6
-                }}
-              >
-                {playingAudio === cat.id ? '⏹ إيقاف' : '▶️ استماع'}
-              </button>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div>
-          <div style={{ 
-            display: 'flex', 
-            gap: 8, 
-            flexWrap: 'wrap', 
-            marginBottom: 16 
-          }}>
-            {duasList.map(dua => (
-              <button
-                key={dua.id}
-                onClick={() => { setSelectedDua(dua); stopAudio() }}
-                style={{
-                  padding: '8px 14px',
-                  borderRadius: 999,
-                  border: 'none',
-                  background: selectedDua.id === dua.id ? '#d97706' : '#f1f5f9',
-                  color: selectedDua.id === dua.id ? '#fff' : '#374151',
-                  fontWeight: 600,
-                  fontSize: 13,
-                  cursor: 'pointer'
-                }}
-              >
-                {dua.title}
-              </button>
-            ))}
-          </div>
-
-          <div style={{
-            background: 'linear-gradient(135deg, #fffbeb, #fef3c7)',
-            border: '2px solid #d97706',
-            borderRadius: 16,
-            padding: 20
-          }}>
-            <h3 style={{ 
-              color: '#92400e', 
-              marginBottom: 16, 
-              fontSize: 18,
-              textAlign: 'center'
-            }}>
-              {selectedDua.title}
-            </h3>
-            <p style={{
-              fontFamily: amiri,
-              fontSize: 22,
-              color: '#1e293b',
-              lineHeight: 2.2,
-              textAlign: 'center',
-              marginBottom: 16
-            }}>
-              {selectedDua.text}
-            </p>
-            <button
-              onClick={() => playAudio(selectedDua.audioUrl, `dua-${selectedDua.id}`)}
-              style={{
-                width: '100%',
-                padding: 14,
-                borderRadius: 12,
-                border: 'none',
-                background: playingAudio === `dua-${selectedDua.id}` 
-                  ? '#dc2626' 
-                  : 'linear-gradient(135deg, #d97706, #f59e0b)',
-                color: '#fff',
-                cursor: 'pointer',
-                fontWeight: 700,
-                fontSize: 16
-              }}
-            >
-              {playingAudio === `dua-${selectedDua.id}` ? '⏹ إيقاف الصوت' : '🔊 استماع للدعاء'}
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
-// ========== Tasbeeh ==========
+// Tasbeeh
 function Tasbeeh() {
   const [sel, setSel] = useState(0)
   const [count, setCount] = useState(0)
-  const [total, setTotal] = useState(() => { 
-    try { return parseInt(localStorage.getItem('tasbeeh_total') || '0') } 
-    catch { return 0 } 
-  })
+  const [total, setTotal] = useState(() => { try { return parseInt(localStorage.getItem('tasbeeh_total') || '0') } catch { return 0 } })
   const [done, setDone] = useState(false)
   const [vibrate, setVibrate] = useState(false)
-  
+  const { dark } = useTheme()
+
   const cur = tasbeehOptions[sel]
   const pct = (count / cur.target) * 100
   const circ = 2 * Math.PI * 100
 
   const handleClick = () => {
     if (count >= cur.target) return
-    const n = count + 1
-    setCount(n)
-    const t = total + 1
-    setTotal(t)
+    const n = count + 1; setCount(n)
+    const t = total + 1; setTotal(t)
     try { localStorage.setItem('tasbeeh_total', t.toString()) } catch {}
-    
     if (navigator.vibrate) navigator.vibrate(30)
-    setVibrate(true)
-    setTimeout(() => setVibrate(false), 100)
-    
-    if (n >= cur.target) { 
-      setDone(true)
-      if (navigator.vibrate) navigator.vibrate([100, 50, 100])
-      setTimeout(() => setDone(false), 2000) 
-    }
+    setVibrate(true); setTimeout(() => setVibrate(false), 100)
+    if (n >= cur.target) { setDone(true); if (navigator.vibrate) navigator.vibrate([100, 50, 100]); setTimeout(() => setDone(false), 2000) }
   }
+
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const border = dark ? '#334155' : '#e2e8f0'
 
   return (
     <div style={{ textAlign: 'center' }}>
-      <div style={{ marginBottom: 20 }}>
-        <span style={styles.badge('#ecfdf5', '#047857')}>📿 المسبحة الإلكترونية</span>
+      <div style={{ marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#04785720' : '#ecfdf5', color: '#047857', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>📿 المسبحة الإلكترونية</span>
       </div>
-      
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginBottom: 24 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginBottom: 20 }}>
         {tasbeehOptions.map((o, i) => (
-          <button 
-            key={i} 
-            onClick={() => { setSel(i); setCount(0) }}
-            style={{ 
-              padding: '8px 16px', 
-              borderRadius: 999, 
-              fontSize: 13, 
-              fontWeight: 600, 
-              border: 'none', 
-              cursor: 'pointer', 
-              background: sel === i ? '#059669' : '#f1f5f9', 
-              color: sel === i ? '#fff' : '#374151'
-            }}>
-            {o.text}
-          </button>
+          <button key={i} onClick={() => { setSel(i); setCount(0) }} style={{ padding: '6px 14px', borderRadius: 999, fontSize: 12, fontWeight: 600, border: 'none', cursor: 'pointer', background: sel === i ? '#059669' : dark ? '#334155' : '#f1f5f9', color: sel === i ? '#fff' : dark ? '#94a3b8' : '#374151' }}>{o.text}</button>
         ))}
       </div>
-      
-      <div style={{ position: 'relative', display: 'inline-block', marginBottom: 24 }}>
-        <svg width="240" height="240" style={{ transform: 'rotate(-90deg)' }}>
-          <circle cx="120" cy="120" r="100" stroke="#e5e7eb" strokeWidth="12" fill="none" />
-          <circle 
-            cx="120" cy="120" r="100" 
-            stroke="#10b981" strokeWidth="12" fill="none"
-            strokeLinecap="round" 
-            strokeDasharray={circ} 
-            strokeDashoffset={circ * (1 - pct / 100)}
-            style={{ transition: 'stroke-dashoffset 0.3s' }} 
-          />
+      <div style={{ position: 'relative', display: 'inline-block', marginBottom: 20 }}>
+        <svg width="220" height="220" style={{ transform: 'rotate(-90deg)' }}>
+          <circle cx="110" cy="110" r="95" stroke={dark ? '#475569' : '#e5e7eb'} strokeWidth="10" fill="none" />
+          <circle cx="110" cy="110" r="95" stroke="#10b981" strokeWidth="10" fill="none" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - pct / 100)} style={{ transition: 'stroke-dashoffset 0.3s' }} />
         </svg>
-        <div style={{ 
-          position: 'absolute', inset: 0, 
-          display: 'flex', flexDirection: 'column', 
-          alignItems: 'center', justifyContent: 'center' 
-        }}>
-          <div style={{ fontFamily: amiri, fontSize: 22, fontWeight: 700, color: '#047857' }}>{cur.text}</div>
-          <div style={{ fontSize: 48, fontWeight: 700, color: '#1e293b', lineHeight: 1 }}>{count}</div>
-          <div style={{ fontSize: 14, color: '#94a3b8', marginTop: 4 }}>من {cur.target}</div>
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ fontFamily: amiri, fontSize: 18, fontWeight: 700, color: '#047857' }}>{cur.text}</div>
+          <div style={{ fontSize: 42, fontWeight: 700, color: text, lineHeight: 1 }}>{count}</div>
+          <div style={{ fontSize: 13, color: dark ? '#94a3b8' : '#94a3b8', marginTop: 4 }}>من {cur.target}</div>
         </div>
       </div>
-      
-      <button 
-        onClick={handleClick}
-        style={{ 
-          width: 120, height: 120, 
-          borderRadius: '50%', 
-          background: 'linear-gradient(135deg,#34d399,#059669)', 
-          color: '#fff', border: 'none', 
-          fontSize: 32, cursor: 'pointer', 
-          boxShadow: '0 8px 24px rgba(5,150,105,0.4)', 
-          margin: '0 auto 20px',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          transform: vibrate ? 'scale(0.95)' : 'scale(1)',
-          transition: 'transform 0.1s'
-        }}>
-        📿
-      </button>
-      
+      <button onClick={handleClick} style={{
+        width: 110, height: 110, borderRadius: '50%',
+        background: 'linear-gradient(135deg,#34d399,#059669)', color: '#fff', border: 'none',
+        fontSize: 32, cursor: 'pointer', boxShadow: '0 8px 24px rgba(5,150,105,0.4)',
+        margin: '0 auto 16px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+        transform: vibrate ? 'scale(0.95)' : 'scale(1)', transition: 'transform 0.1s'
+      }}>📿</button>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
-        <button onClick={() => setCount(0)} style={styles.btn('#f1f5f9', '#374151')}>إعادة</button>
-        <div style={{ background: '#f8fafc', borderRadius: 12, padding: '10px 20px' }}>
-          <div style={{ fontSize: 11, color: '#64748b' }}>الإجمالي</div>
+        <button onClick={() => setCount(0)} style={{ padding: '10px 20px', borderRadius: 12, background: dark ? '#334155' : '#f1f5f9', color: dark ? '#94a3b8' : '#374151', border: 'none', fontWeight: 600, cursor: 'pointer', fontSize: 14 }}>إعادة</button>
+        <div style={{ background: dark ? '#334155' : '#f8fafc', borderRadius: 12, padding: '8px 20px' }}>
+          <div style={{ fontSize: 10, color: dark ? '#94a3b8' : '#64748b' }}>الإجمالي</div>
           <div style={{ fontWeight: 700, color: '#059669', fontSize: 18 }}>{total.toLocaleString('ar-EG')}</div>
         </div>
       </div>
-      
       {done && (
-        <div style={{ 
-          position: 'fixed', inset: 0, 
-          display: 'flex', alignItems: 'center', justifyContent: 'center', 
-          background: 'rgba(0,0,0,0.5)', zIndex: 50 
-        }}>
-          <div style={{ background: '#fff', borderRadius: 20, padding: 32, textAlign: 'center' }}>
+        <div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.5)', zIndex: 50 }}>
+          <div style={{ background: bg, borderRadius: 20, padding: 32, textAlign: 'center' }}>
             <div style={{ fontSize: 56, marginBottom: 12 }}>🎉</div>
             <h3 style={{ fontSize: 22, fontWeight: 700, color: '#047857', margin: '0 0 8px' }}>ما شاء الله!</h3>
-            <p style={{ color: '#6b7280', margin: 0 }}>أتممت {cur.target} تسبيحة</p>
+            <p style={{ color: dark ? '#94a3b8' : '#6b7280', margin: 0 }}>أتممت {cur.target} تسبيحة</p>
           </div>
         </div>
       )}
@@ -1126,188 +1223,120 @@ function Tasbeeh() {
   )
 }
 
-// ========== Eid Takbeer ==========
-function EidTakbeer() {
-  const [selectedTakbeer, setSelectedTakbeer] = useState(0)
-  const [count, setCount] = useState(0)
-  const [copied, setCopied] = useState(false)
-
-  const copyText = (text: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
-  }
-
-  const opt = eidTakbeerOptions[selectedTakbeer]
+// Prayer Learning
+function PrayerLearning() {
+  const [lesson, setLesson] = useState(prayerLessons[0])
+  const [step, setStep] = useState(0)
+  const { dark } = useTheme()
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const border = dark ? '#334155' : '#e2e8f0'
 
   return (
     <div>
-      <div style={{ textAlign: 'center', marginBottom: 20 }}>
-        <span style={styles.badge('#fff7ed', '#c2410c')}>🌙 تكبيرات العيد</span>
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#04785720' : '#f0fdf4', color: '#047857', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>📚 تعليم الصلاة</span>
       </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 20 }}>
-        {eidTakbeerOptions.map((o, i) => (
-          <button 
-            key={i} 
-            onClick={() => { setSelectedTakbeer(i); setCount(0) }}
-            style={{ 
-              padding: '10px 8px', borderRadius: 12, 
-              border: selectedTakbeer === i ? `2px solid ${o.color}` : '2px solid #e5e7eb',
-              fontWeight: 600, fontSize: 13, cursor: 'pointer',
-              background: selectedTakbeer === i ? o.bg : '#fff',
-              color: selectedTakbeer === i ? o.color : '#374151'
-            }}>
-            {o.label}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+        {prayerLessons.map(l => (
+          <button key={l.id} onClick={() => { setLesson(l); setStep(0) }} style={{
+            flex: 1, padding: 12, borderRadius: 12, border: lesson.id === l.id ? '2px solid #059669' : `1px solid ${border}`,
+            background: lesson.id === l.id ? (dark ? '#064e3b' : '#ecfdf5') : bg,
+            color: lesson.id === l.id ? '#047857' : dark ? '#94a3b8' : '#374151', fontWeight: 600, fontSize: 13, cursor: 'pointer', textAlign: 'center'
+          }}>
+            <span style={{ fontSize: 24, display: 'block', marginBottom: 4 }}>{l.icon}</span>
+            {l.title}
           </button>
         ))}
       </div>
 
-      <div style={{ 
-        background: opt.bg, 
-        border: `2px solid ${opt.border}`, 
-        borderRadius: 16, padding: 20, marginBottom: 16 
-      }}>
-        <p style={{ 
-          fontFamily: amiri, fontSize: 22, color: opt.color, 
-          lineHeight: 2.2, textAlign: 'center', margin: 0 
-        }}>
-          {opt.text}
-        </p>
+      <div style={{ display: 'flex', gap: 4, marginBottom: 16, overflowX: 'auto', padding: 4 }}>
+        {lesson.steps.map((_, i) => (
+          <div key={i} style={{ flex: 1, height: 6, borderRadius: 3, background: i <= step ? '#10b981' : dark ? '#475569' : '#e2e8f0', minWidth: 20, transition: 'background 0.3s' }} />
+        ))}
       </div>
 
-      <button 
-        onClick={() => copyText(opt.text)}
-        style={{ 
-          width: '100%', padding: 14, borderRadius: 12, 
-          border: 'none', fontWeight: 700, fontSize: 14, cursor: 'pointer',
-          background: copied ? '#059669' : '#f1f5f9', 
-          color: copied ? '#fff' : '#374151', marginBottom: 16
-        }}>
-        {copied ? '✅ تم النسخ' : '📋 نسخ التكبير'}
-      </button>
-
-      <div style={{ 
-        background: opt.bg, border: `1px solid ${opt.border}`, 
-        borderRadius: 16, padding: 20, textAlign: 'center' 
-      }}>
-        <div style={{ fontSize: 13, color: opt.color, marginBottom: 8, fontWeight: 700 }}>عداد التكبير</div>
-        <div style={{ fontSize: 56, fontWeight: 700, color: opt.color, marginBottom: 16 }}>{count}</div>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
-          <button 
-            onClick={() => setCount(c => c + 1)}
-            style={{ 
-              width: 72, height: 72, borderRadius: '50%', 
-              background: `linear-gradient(135deg,${opt.color},${opt.color}cc)`, 
-              color: '#fff', border: 'none', fontSize: 30, cursor: 'pointer'
-            }}>
-            🌙
-          </button>
-          <button onClick={() => setCount(0)} style={styles.btn('#f1f5f9', '#374151')}>إعادة</button>
+      <div style={{ background: dark ? '#064e3b' : 'linear-gradient(135deg, #ecfdf5, #d1fae5)', borderRadius: 16, padding: 24, textAlign: 'center', marginBottom: 20 }}>
+        <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#10b981', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 700, margin: '0 auto 16px' }}>
+          {step + 1}
         </div>
+        <h3 style={{ color: '#047857', margin: '0 0 8px', fontSize: 18 }}>{lesson.steps[step].title}</h3>
+        <p style={{ color: dark ? '#6ee7b7' : '#065f46', margin: 0, fontSize: 15, lineHeight: 1.8 }}>{lesson.steps[step].desc}</p>
+      </div>
+
+      <div style={{ display: 'flex', gap: 10 }}>
+        <button onClick={() => setStep(s => Math.max(0, s - 1))} disabled={step === 0} style={{ flex: 1, padding: 14, borderRadius: 12, border: 'none', background: step === 0 ? (dark ? '#475569' : '#e2e8f0') : (dark ? '#334155' : '#f1f5f9'), color: step === 0 ? (dark ? '#64748b' : '#94a3b8') : (dark ? '#f8fafc' : '#374151'), fontWeight: 700, cursor: step === 0 ? 'default' : 'pointer' }}>← السابق</button>
+        <button onClick={() => setStep(s => Math.min(lesson.steps.length - 1, s + 1))} disabled={step === lesson.steps.length - 1} style={{ flex: 1, padding: 14, borderRadius: 12, border: 'none', background: step === lesson.steps.length - 1 ? (dark ? '#475569' : '#e2e8f0') : 'linear-gradient(135deg, #059669, #10b981)', color: step === lesson.steps.length - 1 ? (dark ? '#64748b' : '#94a3b8') : '#fff', fontWeight: 700, cursor: step === lesson.steps.length - 1 ? 'default' : 'pointer' }}>التالي →</button>
       </div>
     </div>
   )
 }
 
-// ========== Khatma ==========
+// Khatma
 function Khatma() {
   const [view, setView] = useState<'juz' | 'surah'>('juz')
-  const [cJuz, setCJuz] = useState<boolean[]>(() => { 
-    try { 
-      const s = JSON.parse(localStorage.getItem('khatma_juz') || '[]')
-      return s.length === 30 ? s : Array(30).fill(false)
-    } catch { return Array(30).fill(false) } 
-  })
-  const [cSur, setCSur] = useState<boolean[]>(() => { 
-    try { 
-      const s = JSON.parse(localStorage.getItem('khatma_surahs') || '[]')
-      return s.length === 114 ? s : Array(114).fill(false)
-    } catch { return Array(114).fill(false) } 
-  })
+  const [cJuz, setCJuz] = useState<boolean[]>(() => { try { const s = JSON.parse(localStorage.getItem('khatma_juz') || '[]'); return s.length === 30 ? s : Array(30).fill(false) } catch { return Array(30).fill(false) } })
+  const [cSur, setCSur] = useState<boolean[]>(() => { try { const s = JSON.parse(localStorage.getItem('khatma_surahs') || '[]'); return s.length === 114 ? s : Array(114).fill(false) } catch { return Array(114).fill(false) } })
+  const { dark } = useTheme()
 
   useEffect(() => { try { localStorage.setItem('khatma_juz', JSON.stringify(cJuz)) } catch {} }, [cJuz])
   useEffect(() => { try { localStorage.setItem('khatma_surahs', JSON.stringify(cSur)) } catch {} }, [cSur])
 
-  const toggleJ = (i: number) => { const c = [...cJuz]; c[i] = !c[i]; setCJuz(c) }
-  const toggleS = (i: number) => { const c = [...cSur]; c[i] = !c[i]; setCSur(c) }
-
-  const jN = cJuz.filter(Boolean).length
-  const sN = cSur.filter(Boolean).length
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const border = dark ? '#334155' : '#e2e8f0'
+  const jN = cJuz.filter(Boolean).length, sN = cSur.filter(Boolean).length
   const pct = view === 'juz' ? (jN / 30) * 100 : (sN / 114) * 100
 
   return (
     <div>
-      <div style={{ textAlign: 'center', marginBottom: 20 }}>
-        <span style={styles.badge('#fffbeb', '#b45309')}>✅ ختمة القرآن</span>
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#b4530920' : '#fffbeb', color: '#b45309', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>✅ ختمة القرآن</span>
       </div>
-      
-      <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
-        {(['juz', 'surah'] as const).map(v => (
-          <button 
-            key={v} onClick={() => setView(v)}
-            style={{ 
-              flex: 1, padding: 12, borderRadius: 12, fontWeight: 600, 
-              border: 'none', cursor: 'pointer',
-              background: view === v ? '#d97706' : '#f1f5f9', 
-              color: view === v ? '#fff' : '#374151'
-            }}>
-            {v === 'juz' ? `الأجزاء (${jN}/30)` : `السور (${sN}/114)`}
-          </button>
-        ))}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        <button onClick={() => setView('juz')} style={{ flex: 1, padding: 12, borderRadius: 12, fontWeight: 600, border: 'none', cursor: 'pointer', background: view === 'juz' ? '#d97706' : dark ? '#334155' : '#f1f5f9', color: view === 'juz' ? '#fff' : dark ? '#94a3b8' : '#374151' }}>الأجزاء ({jN}/30)</button>
+        <button onClick={() => setView('surah')} style={{ flex: 1, padding: 12, borderRadius: 12, fontWeight: 600, border: 'none', cursor: 'pointer', background: view === 'surah' ? '#d97706' : dark ? '#334155' : '#f1f5f9', color: view === 'surah' ? '#fff' : dark ? '#94a3b8' : '#374151' }}>السور ({sN}/114)</button>
       </div>
-      
-      <div style={{ marginBottom: 20 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-          <span style={{ color: '#6b7280' }}>التقدم</span>
+      <div style={{ marginBottom: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+          <span style={{ color: dark ? '#94a3b8' : '#6b7280', fontSize: 13 }}>التقدم</span>
           <strong style={{ color: '#b45309' }}>{Math.round(pct)}%</strong>
         </div>
-        <div style={{ height: 16, background: '#f1f5f9', borderRadius: 999 }}>
-          <div style={{ 
-            height: '100%', background: 'linear-gradient(to left,#f59e0b,#d97706)', 
-            borderRadius: 999, width: `${pct}%`, transition: 'width 0.5s' 
-          }} />
+        <div style={{ height: 14, background: dark ? '#475569' : '#f1f5f9', borderRadius: 999 }}>
+          <div style={{ height: '100%', background: 'linear-gradient(to left,#f59e0b,#d97706)', borderRadius: 999, width: `${pct}%`, transition: 'width 0.5s' }} />
         </div>
       </div>
-
       {pct === 100 && (
-        <div style={{ 
-          background: '#ecfdf5', borderRadius: 12, padding: 16, 
-          textAlign: 'center', marginBottom: 16, border: '1px solid #6ee7b7'
-        }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>🎉</div>
+        <div style={{ background: dark ? '#064e3b' : '#ecfdf5', borderRadius: 12, padding: 14, textAlign: 'center', marginBottom: 16, border: '1px solid #6ee7b7' }}>
+          <div style={{ fontSize: 28, marginBottom: 8 }}>🎉</div>
           <div style={{ fontWeight: 700, color: '#047857' }}>ما شاء الله! أتممت الختمة</div>
         </div>
       )}
-      
       <div style={{ maxHeight: 350, overflowY: 'auto' }}>
         {view === 'juz' ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 8 }}>
             {Array.from({ length: 30 }, (_, i) => (
-              <button key={i} onClick={() => toggleJ(i)}
-                style={{ 
-                  position: 'relative', padding: 12, borderRadius: 12, textAlign: 'center', cursor: 'pointer',
-                  border: cJuz[i] ? '2px solid #34d399' : '2px solid #e5e7eb', 
-                  background: cJuz[i] ? '#ecfdf5' : '#fff', color: cJuz[i] ? '#047857' : '#374151'
-                }}>
-                {cJuz[i] && <div style={{ position: 'absolute', top: -4, left: -4, width: 18, height: 18, background: '#10b981', borderRadius: '50%', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10 }}>✓</div>}
-                <div style={{ fontWeight: 700 }}>{i + 1}</div>
+              <button key={i} onClick={() => { const c = [...cJuz]; c[i] = !c[i]; setCJuz(c) }} style={{
+                position: 'relative', padding: 10, borderRadius: 10, textAlign: 'center', cursor: 'pointer',
+                border: cJuz[i] ? '2px solid #34d399' : `1px solid ${border}`,
+                background: cJuz[i] ? (dark ? '#064e3b' : '#ecfdf5') : bg,
+                color: cJuz[i] ? '#047857' : dark ? '#94a3b8' : '#374151'
+              }}>
+                {cJuz[i] && <div style={{ position: 'absolute', top: -3, left: -3, width: 16, height: 16, background: '#10b981', borderRadius: '50%', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9 }}>✓</div>}
+                <div style={{ fontWeight: 700, fontSize: 14 }}>{i + 1}</div>
               </button>
             ))}
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 6 }}>
             {surahNames.map((name, i) => (
-              <button key={i} onClick={() => toggleS(i)}
-                style={{ 
-                  position: 'relative', padding: 8, borderRadius: 10, textAlign: 'center', fontSize: 12, cursor: 'pointer',
-                  border: cSur[i] ? '2px solid #34d399' : '1px solid #e5e7eb', 
-                  background: cSur[i] ? '#ecfdf5' : '#fff', color: cSur[i] ? '#047857' : '#374151'
-                }}>
-                {cSur[i] && <span style={{ position: 'absolute', top: 2, left: 4, color: '#10b981', fontSize: 10 }}>✓</span>}
-                <span style={{ fontSize: 10, color: '#94a3b8', display: 'block' }}>{i + 1}</span>
-                {name}
+              <button key={i} onClick={() => { const c = [...cSur]; c[i] = !c[i]; setCSur(c) }} style={{
+                position: 'relative', padding: 6, borderRadius: 8, textAlign: 'center', fontSize: 11, cursor: 'pointer',
+                border: cSur[i] ? '2px solid #34d399' : `1px solid ${border}`,
+                background: cSur[i] ? (dark ? '#064e3b' : '#ecfdf5') : bg,
+                color: cSur[i] ? '#047857' : dark ? '#94a3b8' : '#374151'
+              }}>
+                <span style={{ fontSize: 9, color: dark ? '#64748b' : '#94a3b8' }}>{i + 1}</span> {name}
               </button>
             ))}
           </div>
@@ -1317,7 +1346,7 @@ function Khatma() {
   )
 }
 
-// ========== Quiz ==========
+// Quiz
 function Quiz() {
   const [st, setSt] = useState<'idle' | 'play' | 'end'>('idle')
   const [cur, setCur] = useState(0)
@@ -1326,29 +1355,24 @@ function Quiz() {
   const [show, setShow] = useState(false)
   const [time, setTime] = useState(15)
   const [hi, setHi] = useState(() => { try { return parseInt(localStorage.getItem('quiz_hi') || '0') } catch { return 0 } })
+  const { dark } = useTheme()
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const border = dark ? '#334155' : '#e2e8f0'
 
   const answer = useCallback((idx: number) => {
-    if (show) return
-    setSel(idx); setShow(true)
+    if (show) return; setSel(idx); setShow(true)
     const ok = idx === quizQuestions[cur].correct
     if (ok) setScore(s => s + 1)
     setTimeout(() => {
-      if (cur < quizQuestions.length - 1) { 
-        setCur(c => c + 1); setSel(null); setShow(false); setTime(15) 
-      } else {
-        const f = ok ? score + 1 : score
-        if (f > hi) { setHi(f); try { localStorage.setItem('quiz_hi', f.toString()) } catch {} }
-        setSt('end')
-      }
+      if (cur < quizQuestions.length - 1) { setCur(c => c + 1); setSel(null); setShow(false); setTime(15) }
+      else { const f = ok ? score + 1 : score; if (f > hi) { setHi(f); try { localStorage.setItem('quiz_hi', f.toString()) } catch {} } setSt('end') }
     }, 1500)
   }, [show, cur, score, hi])
 
   useEffect(() => {
-    if (st === 'play' && !show && time > 0) {
-      timerRef.current = setTimeout(() => setTime(t => t - 1), 1000)
-      return () => { if (timerRef.current) clearTimeout(timerRef.current) }
-    }
+    if (st === 'play' && !show && time > 0) { timerRef.current = setTimeout(() => setTime(t => t - 1), 1000); return () => { if (timerRef.current) clearTimeout(timerRef.current) } }
     if (st === 'play' && time === 0 && !show) answer(-1)
   }, [time, st, show, answer])
 
@@ -1356,937 +1380,262 @@ function Quiz() {
 
   if (st === 'idle') return (
     <div style={{ textAlign: 'center' }}>
-      <div style={{ marginBottom: 24 }}><span style={styles.badge('#faf5ff', '#7c3aed')}>🧠 مسابقة القرآن</span></div>
+      <div style={{ marginBottom: 24 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#7c3aed20' : '#faf5ff', color: '#7c3aed', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>🧠 مسابقة القرآن</span></div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 24 }}>
-        <div style={{ background: '#faf5ff', padding: 20, borderRadius: 16 }}>
+        <div style={{ background: dark ? '#4c1d9520' : '#faf5ff', padding: 20, borderRadius: 16 }}>
           <div style={{ fontSize: 28, fontWeight: 700, color: '#7c3aed' }}>{hi}</div>
-          <div style={{ fontSize: 13, color: '#6b7280' }}>أعلى نتيجة</div>
+          <div style={{ fontSize: 13, color: dark ? '#94a3b8' : '#6b7280' }}>أعلى نتيجة</div>
         </div>
-        <div style={{ background: '#fffbeb', padding: 20, borderRadius: 16 }}>
+        <div style={{ background: dark ? '#451a0320' : '#fffbeb', padding: 20, borderRadius: 16 }}>
           <div style={{ fontSize: 28, fontWeight: 700, color: '#b45309' }}>{quizQuestions.length}</div>
-          <div style={{ fontSize: 13, color: '#6b7280' }}>سؤال</div>
+          <div style={{ fontSize: 13, color: dark ? '#94a3b8' : '#6b7280' }}>سؤال</div>
         </div>
       </div>
-      <button onClick={start} style={styles.btnFull('linear-gradient(135deg,#7c3aed,#4f46e5)', '#fff')}>ابدأ 🚀</button>
+      <button onClick={start} style={{ width: '100%', padding: 16, borderRadius: 16, background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', color: '#fff', border: 'none', fontWeight: 700, fontSize: 16, cursor: 'pointer' }}>ابدأ 🚀</button>
     </div>
   )
 
-  if (st === 'end') {
-    const p = (score / quizQuestions.length) * 100
-    return (
-      <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: 64, marginBottom: 16 }}>{p >= 70 ? '🏆' : '⭐'}</div>
-        <div style={{ background: '#faf5ff', borderRadius: 16, padding: 32, marginBottom: 24 }}>
-          <div style={{ fontSize: 48, fontWeight: 700, color: '#7c3aed' }}>{score}/{quizQuestions.length}</div>
-          <div style={{ color: '#6b7280' }}>إجابة صحيحة</div>
-        </div>
-        <button onClick={start} style={styles.btnFull('linear-gradient(135deg,#7c3aed,#4f46e5)', '#fff')}>إعادة 🔄</button>
+  if (st === 'end') return (
+    <div style={{ textAlign: 'center' }}>
+      <div style={{ fontSize: 64, marginBottom: 16 }}>{(score / quizQuestions.length) * 100 >= 70 ? '🏆' : '⭐'}</div>
+      <div style={{ background: dark ? '#4c1d9520' : '#faf5ff', borderRadius: 16, padding: 32, marginBottom: 24 }}>
+        <div style={{ fontSize: 48, fontWeight: 700, color: '#7c3aed' }}>{score}/{quizQuestions.length}</div>
+        <div style={{ color: dark ? '#94a3b8' : '#6b7280' }}>إجابة صحيحة</div>
       </div>
-    )
-  }
+      <button onClick={start} style={{ width: '100%', padding: 16, borderRadius: 16, background: 'linear-gradient(135deg,#7c3aed,#4f46e5)', color: '#fff', border: 'none', fontWeight: 700, fontSize: 16, cursor: 'pointer' }}>إعادة 🔄</button>
+    </div>
+  )
 
   const q = quizQuestions[cur]
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-        <span style={{ color: '#6b7280' }}>السؤال {cur + 1}/{quizQuestions.length}</span>
+        <span style={{ color: dark ? '#94a3b8' : '#6b7280' }}>السؤال {cur + 1}/{quizQuestions.length}</span>
         <strong style={{ color: '#7c3aed' }}>النتيجة: {score}</strong>
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
-        <div style={{ 
-          width: 56, height: 56, borderRadius: '50%', 
-          display: 'flex', alignItems: 'center', justifyContent: 'center', 
-          fontSize: 22, fontWeight: 700,
-          border: `4px solid ${time <= 5 ? '#f87171' : '#a78bfa'}`, 
-          color: time <= 5 ? '#ef4444' : '#7c3aed'
-        }}>{time}</div>
+        <div style={{ width: 52, height: 52, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, fontWeight: 700, border: `4px solid ${time <= 5 ? '#f87171' : '#a78bfa'}`, color: time <= 5 ? '#ef4444' : '#7c3aed' }}>{time}</div>
       </div>
-      <div style={{ background: '#faf5ff', borderRadius: 16, padding: 20, marginBottom: 20, textAlign: 'center' }}>
-        <h3 style={{ fontSize: 18, fontWeight: 700, color: '#1e293b', margin: 0 }}>{q.q}</h3>
+      <div style={{ background: dark ? '#4c1d9520' : '#faf5ff', borderRadius: 16, padding: 18, marginBottom: 16, textAlign: 'center' }}>
+        <h3 style={{ fontSize: 16, fontWeight: 700, color: text, margin: 0 }}>{q.q}</h3>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {q.options.map((o, i) => {
-          let bg = '#fff', bdr = '#e5e7eb', clr = '#374151'
-          if (show) {
-            if (i === q.correct) { bg = '#ecfdf5'; bdr = '#34d399'; clr = '#047857' }
-            else if (i === sel) { bg = '#fef2f2'; bdr = '#f87171'; clr = '#dc2626' }
-          }
-          return (
-            <button key={i} onClick={() => answer(i)} disabled={show}
-              style={{ 
-                width: '100%', padding: 16, borderRadius: 12, 
-                background: bg, border: `2px solid ${bdr}`, color: clr, 
-                fontWeight: 600, cursor: show ? 'default' : 'pointer', textAlign: 'right'
-              }}>{o}</button>
-          )
+          let bg = dark ? '#334155' : '#fff', bdr = border, clr = dark ? '#e2e8f0' : '#374151'
+          if (show) { if (i === q.correct) { bg = '#ecfdf5'; bdr = '#34d399'; clr = '#047857' } else if (i === sel) { bg = '#fef2f2'; bdr = '#f87171'; clr = '#dc2626' } }
+          return <button key={i} onClick={() => answer(i)} disabled={show} style={{ width: '100%', padding: 14, borderRadius: 12, background: bg, border: `2px solid ${bdr}`, color: clr, fontWeight: 600, cursor: show ? 'default' : 'pointer', textAlign: 'right' }}>{o}</button>
         })}
       </div>
     </div>
   )
 }
 
-// ========== Dua Requests (ادعوا لي بظهر الغيب) ==========
-// قائمة جماعية مباشرة - الكل يشوف الكل
-
-const KEYS = [
-  '$2a$10$o1kfRBLmEyXVEWiFT3OQyed3IYME4ZKvTEz9hBXbv2PVlWOg4.102',
-  '$2a$10$Zj9Cb9wJmNpdpmoktLgKhe4yPWSGVEF3Qw4QCaBMNce4EKEiI4foG'
-]
-const BIN_ID = '6a15d85c0ccfe462544f6061'
-
-// الرمز السري للتعديل والحذف
-const ADMIN_SECRET_CODE = '@admin2024'
-
-type DuaRequestItem = {
-  id: string
-  name: string
-  reason: string
-  prayersCount: number
-  createdAt: number
-}
-
-const defaultDuaRequests: DuaRequestItem[] = [
-  { id: 'default1', name: 'والدة أحمد', reason: 'بالشفاء العاجل من المرض وتخفيف الألم عنها', prayersCount: 142, createdAt: Date.now() - 7200000 },
-  { id: 'default2', name: 'محمود عبد السلام', reason: 'بالتوفيق في الامتحانات وتيسير الأمور', prayersCount: 85, createdAt: Date.now() - 10800000 },
-  { id: 'default3', name: 'فاطمة الزهراء', reason: 'بالذرية الصالحة والستر والسعادة في الدارين', prayersCount: 230, createdAt: Date.now() - 86400000 },
-]
-
-function DuaRequests() {
-  const [requests, setRequests] = useState<DuaRequestItem[]>(defaultDuaRequests)
-  const [nameInput, setNameInput] = useState('')
-  const [reasonInput, setReasonInput] = useState('')
-  const [showAddForm, setShowAddForm] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [prayedForIds, setPrayedForIds] = useState<Record<string, boolean>>(() => {
-    try { return JSON.parse(localStorage.getItem('prayed_for_ids') || '{}') } catch { return {} }
-  })
-  const [toastMessage, setToastMessage] = useState<string | null>(null)
-  
-  // وضع الأدمن للتعديل والحذف
-  const [adminMode, setAdminMode] = useState(false)
-  const [editingItem, setEditingItem] = useState<DuaRequestItem | null>(null)
-  const [editName, setEditName] = useState('')
-  const [editReason, setEditReason] = useState('')
-  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null)
-
-  useEffect(() => {
-    try { localStorage.setItem('prayed_for_ids', JSON.stringify(prayedForIds)) } catch {}
-  }, [prayedForIds])
-
-  // التحقق من الرمز السري في الحقول
-  const checkAdminCode = (text: string) => {
-    if (text.includes(ADMIN_SECRET_CODE)) {
-      setAdminMode(true)
-      showToast('🔓 تم تفعيل وضع الإدارة')
-      return text.replace(ADMIN_SECRET_CODE, '').trim()
-    }
-    return text
-  }
-
-  // جلب البيانات من السيرفر
-  const fetchRequests = useCallback(async () => {
-    for (const key of KEYS) {
-      try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
-          headers: { 'X-Master-Key': key }
-        })
-        if (res.ok) {
-          const data = await res.json()
-          const items: DuaRequestItem[] = data.record?.requests || []
-          const sorted = items.length > 0 
-            ? items.sort((a, b) => b.createdAt - a.createdAt).slice(0, 60) 
-            : defaultDuaRequests
-          setRequests(sorted)
-          localStorage.setItem('dua_backup', JSON.stringify(sorted))
-          return
-        }
-      } catch {}
-    }
-    // فشل الاتصال - جلب النسخة الاحتياطية المحلية
-    try {
-      const backup = JSON.parse(localStorage.getItem('dua_backup') || '[]')
-      if (backup.length > 0) setRequests(backup)
-    } catch {}
-  }, [])
-
-  useEffect(() => {
-    fetchRequests()
-    const interval = setInterval(fetchRequests, 15000)
-    return () => clearInterval(interval)
-  }, [fetchRequests])
-
-  // حفظ البيانات على السيرفر
-  const saveRequests = async (newRequests: DuaRequestItem[]) => {
-    setRequests(newRequests)
-    localStorage.setItem('dua_backup', JSON.stringify(newRequests))
-
-    for (const key of KEYS) {
-      try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', 'X-Master-Key': key },
-          body: JSON.stringify({ requests: newRequests })
-        })
-        if (res.ok) return
-      } catch {}
-    }
-  }
-
-  const showToast = (msg: string) => {
-    setToastMessage(msg)
-    setTimeout(() => setToastMessage(null), 3000)
-  }
-
-  const getTimeAgo = (timestamp: number) => {
-    const diff = Date.now() - timestamp
-    const minutes = Math.floor(diff / 60000)
-    const hours = Math.floor(diff / 3600000)
-    const days = Math.floor(diff / 86400000)
-    if (minutes < 1) return 'الآن'
-    if (minutes < 60) return `منذ ${minutes} دقيقة`
-    if (hours < 24) return `منذ ${hours} ساعة`
-    return `منذ ${days} يوم`
-  }
-
-  const handleAddRequest = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!nameInput.trim() || !reasonInput.trim()) return
-    setSubmitting(true)
-
-    // التحقق من الرمز السري وإزالته من النص
-    const cleanName = checkAdminCode(nameInput)
-    const cleanReason = checkAdminCode(reasonInput)
-
-    // إذا كان النص فارغ بعد إزالة الرمز، لا نضيف الطلب
-    if (!cleanName.trim() && !cleanReason.trim()) {
-      setNameInput('')
-      setReasonInput('')
-      setShowAddForm(false)
-      setSubmitting(false)
-      return
-    }
-
-    const newItem: DuaRequestItem = {
-      id: Date.now().toString(36) + Math.random().toString(36).substr(2, 6),
-      name: cleanName || 'مسلم',
-      reason: cleanReason || 'بالخير والتوفيق',
-      prayersCount: 0,
-      createdAt: Date.now()
-    }
-
-    await saveRequests([newItem, ...requests].slice(0, 60))
-    setNameInput('')
-    setReasonInput('')
-    setShowAddForm(false)
-    setSubmitting(false)
-    showToast('تمت إضافة طلبك بنجاح! أسأل الله أن يستجيب 🤲')
-  }
-
-  const handlePray = async (id: string) => {
-    if (prayedForIds[id]) return
-    setPrayedForIds(prev => ({ ...prev, [id]: true }))
-    await saveRequests(requests.map(r => r.id === id ? { ...r, prayersCount: r.prayersCount + 1 } : r))
-    showToast('تقبل الله منك! ولك بالمثل 🤲')
-  }
-
-  // بدء التعديل
-  const startEdit = (item: DuaRequestItem) => {
-    setEditingItem(item)
-    setEditName(item.name)
-    setEditReason(item.reason)
-  }
-
-  // حفظ التعديل
-  const handleSaveEdit = async () => {
-    if (!editingItem || !editName.trim() || !editReason.trim()) return
-    
-    const updatedRequests = requests.map(r => 
-      r.id === editingItem.id 
-        ? { ...r, name: editName.trim(), reason: editReason.trim() }
-        : r
-    )
-    
-    await saveRequests(updatedRequests)
-    setEditingItem(null)
-    setEditName('')
-    setEditReason('')
-    setAdminMode(false) // إخفاء وضع الإدارة بعد التعديل
-    showToast('✅ تم تعديل الطلب بنجاح')
-  }
-
-  // إلغاء التعديل
-  const cancelEdit = () => {
-    setEditingItem(null)
-    setEditName('')
-    setEditReason('')
-  }
-
-  // حذف الطلب
-  const handleDelete = async (id: string) => {
-    const updatedRequests = requests.filter(r => r.id !== id)
-    await saveRequests(updatedRequests)
-    setDeleteConfirmId(null)
-    setAdminMode(false) // إخفاء وضع الإدارة بعد الحذف
-    showToast('🗑️ تم حذف الطلب')
-  }
+// Eid Takbeer
+function EidTakbeer() {
+  const [sel, setSel] = useState(0)
+  const [count, setCount] = useState(0)
+  const [copied, setCopied] = useState(false)
+  const { dark } = useTheme()
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const border = dark ? '#334155' : '#e2e8f0'
+  const opt = eidTakbeerOptions[sel]
 
   return (
     <div>
       <div style={{ textAlign: 'center', marginBottom: 16 }}>
-        <span style={styles.badge('#f0fdf4', '#047857')}>🤲 ادعوا لي بظهر الغيب</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#dc262620' : '#fff7ed', color: '#dc2626', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>🌙 تكبيرات العيد</span>
       </div>
-
-      {/* مؤشر وضع الإدارة */}
-      {adminMode && (
-        <div style={{
-          background: 'linear-gradient(135deg, #fef2f2, #fee2e2)',
-          border: '2px solid #fca5a5',
-          borderRadius: 12,
-          padding: 12,
-          marginBottom: 16,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 20 }}>🔓</span>
-            <span style={{ fontWeight: 700, color: '#dc2626', fontSize: 14 }}>وضع الإدارة مفعل</span>
-          </div>
-          <button
-            onClick={() => setAdminMode(false)}
-            style={{
-              padding: '6px 12px',
-              borderRadius: 8,
-              border: 'none',
-              background: '#dc2626',
-              color: '#fff',
-              fontWeight: 600,
-              fontSize: 12,
-              cursor: 'pointer'
-            }}
-          >
-            إخفاء ✕
-          </button>
-        </div>
-      )}
-
-      <div style={{ 
-        background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)',
-        border: '1px solid #6ee7b7',
-        borderRadius: 12,
-        padding: 14,
-        marginBottom: 20
-      }}>
-        <p style={{ color: '#065f46', fontSize: 13, textAlign: 'center', lineHeight: 1.8, fontFamily: amiri, margin: 0 }}>
-          ❝ دعوة المرء المسلم لأخيه بظهر الغيب مستجابة، عند رأسه ملك موكل كلما دعا لأخيه بخير، قال الملك: آمين ولك بالمثل ❞
-        </p>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16 }}>
+        {eidTakbeerOptions.map((o, i) => (
+          <button key={i} onClick={() => { setSel(i); setCount(0) }} style={{
+            padding: '10px 8px', borderRadius: 12,
+            border: sel === i ? `2px solid ${o.color}` : `1px solid ${border}`,
+            fontWeight: 600, fontSize: 12, cursor: 'pointer',
+            background: sel === i ? o.bg : bg, color: sel === i ? o.color : dark ? '#94a3b8' : '#374151'
+          }}>{o.label}</button>
+        ))}
       </div>
-
-      {/* زر إضافة طلب جديد */}
-      {!showAddForm ? (
-        <button
-          onClick={() => setShowAddForm(true)}
-          style={{
-            width: '100%',
-            padding: 14,
-            borderRadius: 12,
-            border: 'none',
-            background: 'linear-gradient(135deg, #059669, #047857)',
-            color: '#fff',
-            fontWeight: 700,
-            fontSize: 15,
-            cursor: 'pointer',
-            marginBottom: 20,
-            boxShadow: '0 4px 12px rgba(5, 150, 105, 0.3)'
-          }}
-        >
-          ✍️ اطلب من إخوانك الدعاء
-        </button>
-      ) : (
-        <form 
-          onSubmit={handleAddRequest}
-          style={{
-            background: '#fff',
-            border: '2px solid #d1fae5',
-            borderRadius: 16,
-            padding: 16,
-            marginBottom: 20
-          }}
-        >
-          <h4 style={{ color: '#047857', marginBottom: 12, fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span>🤲</span> طلب دعاء جديد
-          </h4>
-          
-          <div style={{ marginBottom: 12 }}>
-            <label style={{ display: 'block', fontSize: 12, color: '#64748b', marginBottom: 4 }}>الاسم (أو صفة)</label>
-            <input
-              type="text"
-              placeholder="مثال: والدي، أختي مريم، طالب علم..."
-              value={nameInput}
-              onChange={e => setNameInput(e.target.value)}
-              maxLength={50}
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: 8,
-                border: '1px solid #d1fae5',
-                fontSize: 14,
-                outline: 'none'
-              }}
-              required
-            />
-          </div>
-
-          <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', fontSize: 12, color: '#64748b', marginBottom: 4 }}>الدعاء المطلوب</label>
-            <textarea
-              placeholder="بالشفاء، بالتوفيق، بالذرية الصالحة..."
-              value={reasonInput}
-              onChange={e => setReasonInput(e.target.value)}
-              rows={6}
-              maxLength={800}
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: 8,
-                border: '1px solid #d1fae5',
-                fontSize: 14,
-                outline: 'none',
-                resize: 'vertical',
-                fontFamily: cairo
-              }}
-              required
-            />
-          </div>
-
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button
-              type="submit"
-              disabled={submitting}
-              style={{
-                flex: 1,
-                padding: '10px 16px',
-                borderRadius: 8,
-                border: 'none',
-                background: submitting ? '#94a3b8' : '#059669',
-                color: '#fff',
-                fontWeight: 700,
-                cursor: submitting ? 'wait' : 'pointer'
-              }}
-            >
-              {submitting ? '⏳ جاري النشر...' : '✓ نشر الطلب'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAddForm(false)}
-              style={{
-                padding: '10px 16px',
-                borderRadius: 8,
-                border: '1px solid #e2e8f0',
-                background: '#fff',
-                color: '#64748b',
-                fontWeight: 600,
-                cursor: 'pointer'
-              }}
-            >
-              إلغاء
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* إحصائيات */}
-      <div style={{ 
-        display: 'flex', 
-        gap: 12, 
-        marginBottom: 16 
-      }}>
-        <div style={{ 
-          flex: 1, 
-          background: '#f0fdf4', 
-          borderRadius: 12, 
-          padding: 12, 
-          textAlign: 'center' 
-        }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: '#059669' }}>{requests.length}</div>
-          <div style={{ fontSize: 11, color: '#065f46' }}>طلب دعاء</div>
-        </div>
-        <div style={{ 
-          flex: 1, 
-          background: '#eff6ff', 
-          borderRadius: 12, 
-          padding: 12, 
-          textAlign: 'center' 
-        }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: '#2563eb' }}>
-            {requests.reduce((sum, r) => sum + r.prayersCount, 0)}
-          </div>
-          <div style={{ fontSize: 11, color: '#1e40af' }}>دعوة</div>
-        </div>
+      <div style={{ background: opt.bg, border: `2px solid ${opt.border}`, borderRadius: 16, padding: 18, marginBottom: 12 }}>
+        <p style={{ fontFamily: amiri, fontSize: 20, color: opt.color, lineHeight: 2.2, textAlign: 'center', margin: 0 }}>{opt.text}</p>
       </div>
-
-      {/* نافذة التعديل */}
-      {editingItem && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 100,
-          padding: 16
-        }}>
-          <div style={{
-            background: '#fff',
-            borderRadius: 20,
-            padding: 24,
-            width: '100%',
-            maxWidth: 400,
-            maxHeight: '80vh',
-            overflowY: 'auto'
-          }}>
-            <h3 style={{ 
-              color: '#1e293b', 
-              marginBottom: 20, 
-              fontSize: 18,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8
-            }}>
-              <span>✏️</span> تعديل الطلب
-            </h3>
-
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 13, color: '#64748b', marginBottom: 6 }}>الاسم</label>
-              <input
-                type="text"
-                value={editName}
-                onChange={e => setEditName(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '12px 14px',
-                  borderRadius: 10,
-                  border: '2px solid #e2e8f0',
-                  fontSize: 15,
-                  outline: 'none'
-                }}
-              />
-            </div>
-
-            <div style={{ marginBottom: 20 }}>
-              <label style={{ display: 'block', fontSize: 13, color: '#64748b', marginBottom: 6 }}>الدعاء المطلوب</label>
-              <textarea
-                value={editReason}
-                onChange={e => setEditReason(e.target.value)}
-                rows={6}
-                style={{
-                  width: '100%',
-                  padding: '12px 14px',
-                  borderRadius: 10,
-                  border: '2px solid #e2e8f0',
-                  fontSize: 15,
-                  outline: 'none',
-                  resize: 'vertical',
-                  fontFamily: cairo
-                }}
-              />
-            </div>
-
-            <div style={{ display: 'flex', gap: 10 }}>
-              <button
-                onClick={handleSaveEdit}
-                style={{
-                  flex: 1,
-                  padding: 14,
-                  borderRadius: 12,
-                  border: 'none',
-                  background: 'linear-gradient(135deg, #059669, #047857)',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: 15,
-                  cursor: 'pointer'
-                }}
-              >
-                ✓ حفظ التعديل
-              </button>
-              <button
-                onClick={cancelEdit}
-                style={{
-                  padding: '14px 20px',
-                  borderRadius: 12,
-                  border: '2px solid #e2e8f0',
-                  background: '#fff',
-                  color: '#64748b',
-                  fontWeight: 700,
-                  fontSize: 15,
-                  cursor: 'pointer'
-                }}
-              >
-                إلغاء
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* نافذة تأكيد الحذف */}
-      {deleteConfirmId && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 100,
-          padding: 16
-        }}>
-          <div style={{
-            background: '#fff',
-            borderRadius: 20,
-            padding: 24,
-            width: '100%',
-            maxWidth: 350,
-            textAlign: 'center'
-          }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>🗑️</div>
-            <h3 style={{ color: '#1e293b', marginBottom: 8, fontSize: 18 }}>تأكيد الحذف</h3>
-            <p style={{ color: '#64748b', marginBottom: 24, fontSize: 14 }}>
-              هل أنت متأكد من حذف هذا الطلب؟<br />لا يمكن التراجع عن هذا الإجراء.
-            </p>
-            <div style={{ display: 'flex', gap: 10 }}>
-              <button
-                onClick={() => handleDelete(deleteConfirmId)}
-                style={{
-                  flex: 1,
-                  padding: 14,
-                  borderRadius: 12,
-                  border: 'none',
-                  background: '#dc2626',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: 15,
-                  cursor: 'pointer'
-                }}
-              >
-                🗑️ حذف
-              </button>
-              <button
-                onClick={() => setDeleteConfirmId(null)}
-                style={{
-                  flex: 1,
-                  padding: 14,
-                  borderRadius: 12,
-                  border: '2px solid #e2e8f0',
-                  background: '#fff',
-                  color: '#64748b',
-                  fontWeight: 700,
-                  fontSize: 15,
-                  cursor: 'pointer'
-                }}
-              >
-                إلغاء
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* قائمة الطلبات */}
-      {requests.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
-          <div style={{ fontSize: 48, marginBottom: 12 }}>🤲</div>
-          <p>لا توجد طلبات حالياً</p>
-          <p style={{ fontSize: 13 }}>كن أول من يطلب الدعاء!</p>
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {requests.map(req => {
-            const isPrayed = prayedForIds[req.id]
-            return (
-              <div
-                key={req.id}
-                style={{
-                  background: '#fff',
-                  border: isPrayed ? '2px solid #10b981' : '1px solid #e2e8f0',
-                  borderRadius: 16,
-                  padding: 14,
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
-                  transition: 'all 0.2s'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <span style={{ 
-                      width: 32, 
-                      height: 32, 
-                      borderRadius: '50%', 
-                      background: 'linear-gradient(135deg, #10b981, #059669)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#fff',
-                      fontSize: 14
-                    }}>🙏</span>
-                    <h5 style={{ fontWeight: 700, color: '#1e293b', fontSize: 14, margin: 0 }}>{req.name}</h5>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <span style={{ fontSize: 10, color: '#94a3b8' }}>{getTimeAgo(req.createdAt)}</span>
-                    
-                    {/* أزرار التعديل والحذف - تظهر فقط في وضع الإدارة */}
-                    {adminMode && (
-                      <div style={{ display: 'flex', gap: 4 }}>
-                        <button
-                          onClick={() => startEdit(req)}
-                          style={{
-                            width: 28,
-                            height: 28,
-                            borderRadius: 6,
-                            border: 'none',
-                            background: '#eff6ff',
-                            color: '#2563eb',
-                            cursor: 'pointer',
-                            fontSize: 12,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                          }}
-                          title="تعديل"
-                        >
-                          ✏️
-                        </button>
-                        <button
-                          onClick={() => setDeleteConfirmId(req.id)}
-                          style={{
-                            width: 28,
-                            height: 28,
-                            borderRadius: 6,
-                            border: 'none',
-                            background: '#fef2f2',
-                            color: '#dc2626',
-                            cursor: 'pointer',
-                            fontSize: 12,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                          }}
-                          title="حذف"
-                        >
-                          🗑️
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <p style={{ 
-                  color: '#334155', 
-                  fontSize: 14, 
-                  lineHeight: 1.7, 
-                  marginBottom: 12,
-                  background: '#f8fafc',
-                  padding: '10px 12px',
-                  borderRadius: 8,
-                  fontFamily: amiri,
-                  whiteSpace: 'pre-wrap',
-                  wordBreak: 'break-word',
-                  overflowWrap: 'break-word',
-                  margin: '0 0 12px 0'
-                }}>
-                  {req.reason}
-                </p>
-
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 12, color: '#64748b', display: 'flex', alignItems: 'center', gap: 4 }}>
-                    🤲 <strong style={{ color: '#059669' }}>{req.prayersCount}</strong> دعوا له
-                  </span>
-
-                  <button
-                    onClick={() => handlePray(req.id)}
-                    disabled={isPrayed}
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: 8,
-                      border: 'none',
-                      background: isPrayed 
-                        ? '#ecfdf5' 
-                        : 'linear-gradient(135deg, #059669, #047857)',
-                      color: isPrayed ? '#10b981' : '#fff',
-                      fontWeight: 700,
-                      fontSize: 13,
-                      cursor: isPrayed ? 'default' : 'pointer',
-                      transition: 'all 0.2s',
-                      boxShadow: isPrayed ? 'none' : '0 2px 8px rgba(5,150,105,0.3)'
-                    }}
-                  >
-                    {isPrayed ? '✓ دعوت له' : '🤲 ادعُ له'}
-                  </button>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
-
-      {/* زر التحديث */}
-      <button
-        onClick={() => { fetchRequests(); showToast('تم تحديث القائمة') }}
-        style={{
-          width: '100%',
-          marginTop: 16,
-          padding: 12,
-          borderRadius: 10,
-          border: '1px solid #d1fae5',
-          background: '#fff',
-          color: '#059669',
-          fontWeight: 600,
-          fontSize: 13,
-          cursor: 'pointer'
-        }}
-      >
-        🔄 تحديث القائمة
-      </button>
-
-      {/* رسالة التنبيه */}
-      {toastMessage && (
-        <div style={{
-          position: 'fixed',
-          bottom: 32,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: '#047857',
-          color: '#fff',
-          padding: '12px 24px',
-          borderRadius: 999,
-          fontSize: 14,
-          fontWeight: 700,
-          boxShadow: '0 10px 25px rgba(4, 120, 87, 0.4)',
-          zIndex: 100,
-          animation: 'fadeIn 0.3s'
-        }}>
-          {toastMessage}
-        </div>
-      )}
+      <button onClick={() => { navigator.clipboard.writeText(opt.text); setCopied(true); setTimeout(() => setCopied(false), 2000) }} style={{
+        width: '100%', padding: 14, borderRadius: 12, border: 'none', fontWeight: 700, fontSize: 14, cursor: 'pointer',
+        background: copied ? '#059669' : dark ? '#334155' : '#f1f5f9', color: copied ? '#fff' : dark ? '#94a3b8' : '#374151', marginBottom: 12
+      }}>{copied ? '✅ تم النسخ' : '📋 نسخ التكبير'}</button>
+      <div style={{ background: opt.bg, border: `1px solid ${opt.border}`, borderRadius: 16, padding: 18, textAlign: 'center' }}>
+        <div style={{ fontSize: 12, color: opt.color, marginBottom: 8, fontWeight: 700 }}>عداد التكبير</div>
+        <div style={{ fontSize: 48, fontWeight: 700, color: opt.color, marginBottom: 12 }}>{count}</div>
+        <button onClick={() => setCount(c => c + 1)} style={{ width: 68, height: 68, borderRadius: '50%', background: `linear-gradient(135deg,${opt.color},${opt.color}cc)`, color: '#fff', border: 'none', fontSize: 28, cursor: 'pointer' }}>🌙</button>
+      </div>
     </div>
   )
 }
 
 // ========== Main App ==========
-type Tab = 'quran' | 'tasbeeh' | 'azkar' | 'khatma' | 'quiz' | 'eid' | 'duarequests'
+type Tab = 'home' | 'quran' | 'tasbeeh' | 'azkar' | 'ruqyah' | 'prayer' | 'qibla' | 'learn' | 'khatma' | 'quiz' | 'eid' | 'duarequests'
 
-const tabConfig: { id: Tab; label: string; icon: string; bg: string }[] = [
-  { id: 'quran', label: 'المصحف', icon: '📖', bg: '#2563eb' },
-  { id: 'tasbeeh', label: 'المسبحة', icon: '📿', bg: '#059669' },
-  { id: 'azkar', label: 'الأذكار', icon: '🤲', bg: '#d97706' },
-  { id: 'duarequests', label: 'ادعوا لي', icon: '🧎', bg: '#047857' },
-  { id: 'khatma', label: 'الختمة', icon: '✅', bg: '#b45309' },
-  { id: 'quiz', label: 'مسابقة', icon: '🧠', bg: '#7c3aed' },
-  { id: 'eid', label: 'العيد', icon: '🌙', bg: '#dc2626' },
+const tabConfig: { id: Tab; label: string; icon: string; color: string }[] = [
+  { id: 'home', label: 'الرئيسية', icon: '🏠', color: '#059669' },
+  { id: 'quran', label: 'المصحف', icon: '📖', color: '#2563eb' },
+  { id: 'prayer', label: 'الصلاة', icon: '🕌', color: '#1d4ed8' },
+  { id: 'azkar', label: 'الأذكار', icon: '🤲', color: '#d97706' },
+  { id: 'ruqyah', label: 'الرقية', icon: '✨', color: '#7c3aed' },
+  { id: 'tasbeeh', label: 'المسبحة', icon: '📿', color: '#059669' },
+  { id: 'learn', label: 'تعليم', icon: '📚', color: '#047857' },
+  { id: 'khatma', label: 'الختمة', icon: '✅', color: '#b45309' },
+  { id: 'quiz', label: 'مسابقة', icon: '🧠', color: '#7c3aed' },
+  { id: 'duarequests', label: 'ادعوا لي', icon: '🧎', color: '#10b981' },
+  { id: 'eid', label: 'العيد', icon: '🌙', color: '#dc2626' },
+  { id: 'qibla', label: 'القبلة', icon: '🧭', color: '#b45309' },
 ]
 
-export default function App() {
-  const [tab, setTab] = useState<Tab>('quran')
+function HomePage({ setTab }: { setTab: (tab: Tab) => void }) {
+  const { dark } = useTheme()
+  const bg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const border = dark ? '#334155' : '#e2e8f0'
 
   return (
-    <div style={{ 
-      minHeight: '100vh', 
-      background: 'linear-gradient(to bottom,#ecfdf5,#ffffff,#fffbeb)', 
-      direction: 'rtl', 
-      fontFamily: cairo 
-    }}>
-      <header style={{ 
-        position: 'sticky', top: 0, zIndex: 40, 
-        background: 'rgba(255,255,255,0.9)', 
-        backdropFilter: 'blur(20px)', 
-        borderBottom: '1px solid #d1fae5' 
-      }}>
-        <div style={{ 
-          maxWidth: 512, margin: '0 auto', padding: '12px 16px', 
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between' 
-        }}>
-          <h1 style={{ 
-            fontSize: 20, fontWeight: 700, color: '#065f46', 
-            display: 'flex', alignItems: 'center', gap: 8, margin: 0 
+    <div>
+      <FeaturedDua />
+      <h3 style={{ color: text, fontSize: 15, marginBottom: 12, fontWeight: 700 }}>⚡ الوصول السريع</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 20 }}>
+        {[
+          { tab: 'quran' as Tab, icon: '📖', label: 'القرآن', bg: 'linear-gradient(135deg, #2563eb, #1d4ed8)' },
+          { tab: 'prayer' as Tab, icon: '🕌', label: 'الصلاة', bg: 'linear-gradient(135deg, #059669, #047857)' },
+          { tab: 'azkar' as Tab, icon: '🤲', label: 'الأذكار', bg: 'linear-gradient(135deg, #d97706, #b45309)' },
+          { tab: 'ruqyah' as Tab, icon: '✨', label: 'الرقية', bg: 'linear-gradient(135deg, #7c3aed, #6d28d9)' },
+          { tab: 'tasbeeh' as Tab, icon: '📿', label: 'المسبحة', bg: 'linear-gradient(135deg, #10b981, #059669)' },
+          { tab: 'duarequests' as Tab, icon: '🧎', label: 'ادعوا لي', bg: 'linear-gradient(135deg, #047857, #065f46)' },
+          { tab: 'learn' as Tab, icon: '📚', label: 'تعليم الصلاة', bg: 'linear-gradient(135deg, #0891b2, #0e7490)' },
+          { tab: 'qibla' as Tab, icon: '🧭', label: 'القبلة', bg: 'linear-gradient(135deg, #b45309, #92400e)' },
+        ].map(item => (
+          <button key={item.tab} onClick={() => setTab(item.tab)} style={{
+            padding: 14, borderRadius: 14, border: 'none', background: item.bg, color: '#fff', cursor: 'pointer', textAlign: 'center'
           }}>
-            <span style={{ fontSize: 28 }}>☪️</span> ذِكْر
-          </h1>
-          <div style={{ 
-            width: 40, height: 40, borderRadius: '50%', 
-            background: 'linear-gradient(135deg,#34d399,#059669)', 
-            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 
-          }}>🕌</div>
-        </div>
-      </header>
-
-      <main style={{ maxWidth: 512, margin: '0 auto', padding: '20px 16px' }}>
-        <div style={{ 
-          display: 'grid',
-          gridTemplateColumns: 'repeat(7, 1fr)',
-          background: '#fff', borderRadius: 16, padding: 6, marginBottom: 20, 
-          boxShadow: '0 2px 8px rgba(0,0,0,0.04)', gap: 2 
-        }}>
-          {tabConfig.map(t => (
-            <button 
-              key={t.id} onClick={() => setTab(t.id)}
-              style={{ 
-                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', 
-                gap: 2, padding: '8px 0', borderRadius: 12, border: 'none', cursor: 'pointer', 
-                fontWeight: 600, fontSize: 10,
-                background: tab === t.id ? t.bg : 'transparent', 
-                color: tab === t.id ? '#fff' : '#6b7280',
-                transition: 'all 0.2s' 
-              }}>
-              <span style={{ fontSize: 18 }}>{t.icon}</span>
-              <span>{t.label}</span>
-            </button>
-          ))}
-        </div>
-
-        <div style={styles.card}>
-          {tab === 'quran' && <MushafReader />}
-          {tab === 'tasbeeh' && <Tasbeeh />}
-          {tab === 'azkar' && <AzkarDua />}
-          {tab === 'duarequests' && <DuaRequests />}
-          {tab === 'khatma' && <Khatma />}
-          {tab === 'quiz' && <Quiz />}
-          {tab === 'eid' && <EidTakbeer />}
-        </div>
-
-        <footer style={{ textAlign: 'center', marginTop: 32, paddingBottom: 32 }}>
-          <p style={{ fontSize: 14, color: '#9ca3af', fontFamily: amiri, margin: '0 0 8px' }}>
-            ❝ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ❞
-          </p>
-          <p style={{ fontSize: 12, color: '#d1d5db', margin: '0 0 16px' }}>سورة الرعد - آية 28</p>
-          <div style={{ 
-            display: 'inline-flex', alignItems: 'center', gap: 8, 
-            padding: '8px 16px', borderRadius: 12, 
-            background: 'rgba(5,150,105,0.08)', border: '1px solid rgba(5,150,105,0.15)' 
-          }}>
-            <span>💻</span>
-            <span style={{ fontSize: 13, color: '#6b7280' }}>تم التطوير بواسطة</span>
-            <a href="https://abdo-oraby.myftp.org/" target="_blank" rel="noopener noreferrer"
-              style={{ fontSize: 14, fontWeight: 700, color: '#059669', textDecoration: 'none' }}>
-              Abdo Oraby
-            </a>
+            <span style={{ fontSize: 28, display: 'block', marginBottom: 6 }}>{item.icon}</span>
+            <span style={{ fontWeight: 700, fontSize: 13 }}>{item.label}</span>
+          </button>
+        ))}
+      </div>
+      <div style={{ background: dark ? '#064e3b' : '#f0fdf4', borderRadius: 16, padding: 14, border: `1px solid ${dark ? '#10b981' : '#a7f3d0'}` }}>
+        <h3 style={{ color: '#047857', fontSize: 14, marginBottom: 10, fontWeight: 700 }}>📊 إحصائياتك</h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+          <div style={{ textAlign: 'center', background: bg, padding: 10, borderRadius: 10 }}>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#059669' }}>{(() => { try { return parseInt(localStorage.getItem('tasbeeh_total') || '0').toLocaleString('ar-EG') } catch { return '0' } })()}</div>
+            <div style={{ fontSize: 10, color: dark ? '#94a3b8' : '#6b7280' }}>تسبيحة</div>
           </div>
-        </footer>
-      </main>
-
-      <style>{`
-        @keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; }
-        button { font-family: inherit; }
-        button:active { transform: scale(0.98); }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
-        input[type="number"]::-webkit-inner-spin-button,
-        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-        input[type="number"] { -moz-appearance: textfield; }
-      `}</style>
+          <div style={{ textAlign: 'center', background: bg, padding: 10, borderRadius: 10 }}>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#2563eb' }}>{(() => { try { return JSON.parse(localStorage.getItem('khatma_juz') || '[]').filter(Boolean).length } catch { return 0 } })()}/30</div>
+            <div style={{ fontSize: 10, color: dark ? '#94a3b8' : '#6b7280' }}>جزء</div>
+          </div>
+          <div style={{ textAlign: 'center', background: bg, padding: 10, borderRadius: 10 }}>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#7c3aed' }}>{(() => { try { return localStorage.getItem('quiz_hi') || '0' } catch { return '0' } })()}</div>
+            <div style={{ fontSize: 10, color: dark ? '#94a3b8' : '#6b7280' }}>أعلى نتيجة</div>
+          </div>
+        </div>
+      </div>
     </div>
+  )
+}
+
+export default function App() {
+  const [tab, setTab] = useState<Tab>('home')
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('theme_dark') === 'true' } catch { return false }
+  })
+
+  const toggleDark = () => {
+    const newDark = !dark
+    setDark(newDark)
+    try { localStorage.setItem('theme_dark', newDark.toString()) } catch {}
+  }
+
+  useEffect(() => {
+    document.body.style.background = dark ? '#0f172a' : ''
+  }, [dark])
+
+  const bg = dark ? '#0f172a' : 'linear-gradient(to bottom,#ecfdf5,#ffffff,#fffbeb)'
+  const cardBg = dark ? '#1e293b' : '#fff'
+  const text = dark ? '#f8fafc' : '#1e293b'
+  const headerBg = dark ? 'rgba(30,41,59,0.95)' : 'rgba(255,255,255,0.9)'
+  const headerBorder = dark ? '#334155' : '#d1fae5'
+
+  return (
+    <ThemeContext.Provider value={{ dark, toggle: toggleDark }}>
+      <div style={{ minHeight: '100vh', background: bg, direction: 'rtl', fontFamily: cairo }}>
+        <header style={{ position: 'sticky', top: 0, zIndex: 40, background: headerBg, backdropFilter: 'blur(20px)', borderBottom: `1px solid ${headerBorder}` }}>
+          <div style={{ maxWidth: 512, margin: '0 auto', padding: '10px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'linear-gradient(135deg,#34d399,#059669)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>🕌</div>
+              <h1 style={{ fontSize: 18, fontWeight: 700, color: dark ? '#f8fafc' : '#065f46', margin: 0 }}>ذِكْر</h1>
+            </div>
+            <button onClick={toggleDark} style={{
+              width: 36, height: 36, borderRadius: '50%', border: 'none',
+              background: dark ? '#475569' : '#f1f5f9', cursor: 'pointer', fontSize: 16,
+              display: 'flex', alignItems: 'center', justifyContent: 'center'
+            }}>{dark ? '☀️' : '🌙'}</button>
+          </div>
+        </header>
+
+        <main style={{ maxWidth: 512, margin: '0 auto', padding: '16px 12px' }}>
+          <div style={{ display: 'flex', gap: 2, background: cardBg, borderRadius: 14, padding: 4, marginBottom: 16, boxShadow: '0 2px 8px rgba(0,0,0,0.04)', overflowX: 'auto' }}>
+            {tabConfig.map(t => (
+              <button key={t.id} onClick={() => setTab(t.id)} style={{
+                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                gap: 2, padding: '6px 4px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 600,
+                fontSize: 8, background: tab === t.id ? t.color : 'transparent',
+                color: tab === t.id ? '#fff' : (dark ? '#94a3b8' : '#6b7280'),
+                minWidth: 42, flexShrink: 0, transition: 'all 0.2s'
+              }}>
+                <span style={{ fontSize: 14 }}>{t.icon}</span>
+                <span style={{ whiteSpace: 'nowrap' }}>{t.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div style={{ background: cardBg, borderRadius: 20, padding: 16, boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
+            {tab === 'home' && <HomePage setTab={setTab} />}
+            {tab === 'quran' && <MushafReader />}
+            {tab === 'prayer' && <PrayerTimes />}
+            {tab === 'qibla' && <QiblaDirection />}
+            {tab === 'azkar' && <AzkarSection />}
+            {tab === 'ruqyah' && <RuqyahSection />}
+            {tab === 'tasbeeh' && <Tasbeeh />}
+            {tab === 'learn' && <PrayerLearning />}
+            {tab === 'khatma' && <Khatma />}
+            {tab === 'quiz' && <Quiz />}
+            {tab === 'eid' && <EidTakbeer />}
+            {tab === 'duarequests' && <DuaRequests />}
+          </div>
+
+          <footer style={{ textAlign: 'center', marginTop: 24, paddingBottom: 24 }}>
+            <p style={{ fontSize: 14, color: dark ? '#64748b' : '#9ca3af', fontFamily: amiri, margin: '0 0 6px' }}>
+              ❝ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ❞
+            </p>
+            <p style={{ fontSize: 11, color: dark ? '#475569' : '#d1d5db', margin: '0 0 12px' }}>سورة الرعد - آية 28</p>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 10, background: dark ? '#334155' : 'rgba(5,150,105,0.08)', border: `1px solid ${dark ? '#475569' : 'rgba(5,150,105,0.15)'}` }}>
+              <span style={{ fontSize: 12, color: dark ? '#94a3b8' : '#6b7280' }}>Developed by</span>
+              <a href="https://abdo-oraby.myftp.org/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: '#059669', textDecoration: 'none' }}>Abdo Oraby</a>
+            </div>
+          </footer>
+        </main>
+
+        <style>{`
+          @keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+          * { box-sizing: border-box; margin: 0; padding: 0; }
+          html { scroll-behavior: smooth; }
+          body { margin: 0; }
+          button { font-family: inherit; }
+          button:active { transform: scale(0.97); }
+          ::-webkit-scrollbar { width: 3px; height: 3px; }
+          ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+          input[type="number"]::-webkit-inner-spin-button,
+          input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+          input[type="number"] { -moz-appearance: textfield; }
+        `}</style>
+      </div>
+    </ThemeContext.Provider>
   )
 }
