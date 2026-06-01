@@ -71,64 +71,229 @@ const azkarEvening = [
   { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', count: 100, title: 'سبحان الله وبحمده', audioId: null },
 ]
 
-// الرقية الشرعية
-const ruqyahData = [
+// الرقية الشرعية - مرتبة ومصنفة
+const ruqyahCategories = [
   {
-    id: 'fatiha',
-    title: 'سورة الفاتحة (رقية)',
-    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
-    source: 'رقية بالقرآن الكريم',
-    color: '#059669'
+    id: 'quran',
+    title: 'آيات قرآنية',
+    icon: '📖',
+    color: '#059669',
+    items: [
+      {
+        id: 'fatiha',
+        title: 'سورة الفاتحة',
+        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+        source: 'سورة الفاتحة كاملة',
+        repeat: 7,
+        hasAudio: true,
+        audioId: 1
+      },
+      {
+        id: 'ayat_kursi',
+        title: 'آية الكرسي',
+        text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+        source: 'البقرة: 255',
+        repeat: 3,
+        hasAudio: true,
+        audioId: 255
+      },
+      {
+        id: 'baqarah_end',
+        title: 'خواتيم البقرة',
+        text: 'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
+        source: 'البقرة: 285-286',
+        repeat: 1,
+        hasAudio: false
+      },
+      {
+        id: 'ikhlas',
+        title: 'سورة الإخلاص',
+        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+        source: 'سورة الإخلاص كاملة',
+        repeat: 3,
+        hasAudio: true,
+        audioId: 112
+      },
+      {
+        id: 'falaq',
+        title: 'سورة الفلق',
+        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+        source: 'سورة الفلق كاملة',
+        repeat: 3,
+        hasAudio: true,
+        audioId: 113
+      },
+      {
+        id: 'nas',
+        title: 'سورة الناس',
+        text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
+        source: 'سورة الناس كاملة',
+        repeat: 3,
+        hasAudio: true,
+        audioId: 114
+      },
+    ]
   },
   {
-    id: 'ayat_kursi',
-    title: 'آية الكرسي',
-    text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
-    source: 'البقرة: 255',
-    color: '#1d4ed8'
+    id: 'shifa',
+    title: 'آيات الشفاء',
+    icon: '💚',
+    color: '#10b981',
+    items: [
+      {
+        id: 'shifa1',
+        title: 'آية الشفاء الأولى',
+        text: 'وَيَشْفِ صُدُورَ قَوْمٍ مُّؤْمِنِينَ',
+        source: 'التوبة: 14',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'shifa2',
+        title: 'آية الشفاء الثانية',
+        text: 'وَشِفَاءٌ لِّمَا فِي الصُّدُورِ وَهُدًى وَرَحْمَةٌ لِّلْمُؤْمِنِينَ',
+        source: 'يونس: 57',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'shifa3',
+        title: 'آية الشفاء الثالثة',
+        text: 'وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ',
+        source: 'الإسراء: 82',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'shifa4',
+        title: 'آية الشفاء الرابعة',
+        text: 'وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ',
+        source: 'الشعراء: 80',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'shifa5',
+        title: 'آية الشفاء الخامسة',
+        text: 'قُلْ هُوَ لِلَّذِينَ آمَنُوا هُدًى وَشِفَاءٌ',
+        source: 'فصلت: 44',
+        repeat: 3,
+        hasAudio: false
+      },
+    ]
   },
   {
-    id: 'ikhlas',
-    title: 'سورة الإخلاص',
-    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ اللَّهُ الصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
-    source: 'سورة الإخلاص',
-    color: '#7c3aed'
+    id: 'nabawi',
+    title: 'أدعية نبوية',
+    icon: '🌙',
+    color: '#7c3aed',
+    items: [
+      {
+        id: 'dua_shifa',
+        title: 'دعاء الشفاء',
+        text: 'اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَاسَ، اشْفِهِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا',
+        source: 'رواه البخاري ومسلم',
+        repeat: 7,
+        hasAudio: false
+      },
+      {
+        id: 'dua_jibreel',
+        title: 'رقية جبريل عليه السلام',
+        text: 'بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ',
+        source: 'رواه مسلم',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'dua_hand',
+        title: 'وضع اليد على الألم',
+        text: 'بِسْمِ اللَّهِ (ثلاثاً)\nأَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (سبعاً)',
+        source: 'رواه مسلم',
+        repeat: 7,
+        hasAudio: false
+      },
+      {
+        id: 'dua_protection',
+        title: 'دعاء الحفظ',
+        text: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+        source: 'رواه الترمذي وأبو داود',
+        repeat: 3,
+        hasAudio: false
+      },
+    ]
   },
   {
-    id: 'falak',
-    title: 'سورة الفلق',
-    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
-    source: 'سورة الفلق',
-    color: '#b45309'
+    id: 'ayn',
+    title: 'العين والحسد',
+    icon: '👁️',
+    color: '#dc2626',
+    items: [
+      {
+        id: 'ayn1',
+        title: 'التعوذ من العين',
+        text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ',
+        source: 'رواه البخاري',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'ayn2',
+        title: 'التعوذ الشامل',
+        text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ شَرِّ مَا خَلَقَ',
+        source: 'رواه مسلم',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'ayn3',
+        title: 'رقية العين',
+        text: 'بِسْمِ اللَّهِ يُبْرِيكَ، وَمِنْ كُلِّ دَاءٍ يَشْفِيكَ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ، وَشَرِّ كُلِّ ذِي عَيْنٍ',
+        source: 'رواه مسلم',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'ayn4',
+        title: 'ما شاء الله',
+        text: 'مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ',
+        source: 'الكهف: 39',
+        repeat: 7,
+        hasAudio: false
+      },
+    ]
   },
   {
-    id: 'nas',
-    title: 'سورة الناس',
-    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَٰهِ النَّاسِ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ مِنَ الْجِنَّةِ وَالنَّاسِ',
-    source: 'سورة الناس',
-    color: '#ec4899'
-  },
-  {
-    id: 'ruqyah_ayat',
-    title: 'آيات الرقية من القرآن',
-    text: 'وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ\n\nوَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ ۖ لَّا إِلَٰهَ إِلَّا هُوَ الرَّحْمَٰنُ الرَّحِيمُ\n\nفَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ\n\nلَا يَسْأَمُ الْإِنسَانُ مِن دُعَاءِ الْخَيْرِ وَإِن مَّسَّهُ الشَّرُّ يَئُوسٌ قَنُوطٌ\n\nرَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-    source: 'آيات قرآنية للرقية',
-    color: '#10b981'
-  },
-  {
-    id: 'ruqyah_nabawiyya',
-    title: 'أدعية نبوية للرقية',
-    text: 'اللَّهُمَّ رَبَّ النَّاسِ مُذْهِبَ الْبَاسِ اشْفِهِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ شِفَاءً لاَ يُغَادِرُ سَقَمًا\n\nأَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ\n\nبِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ\n\nاللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ',
-    source: 'أدعية نبوية مأثورة',
-    color: '#dc2626'
-  },
-  {
-    id: 'treatment',
-    title: 'علاج العين والحسد',
-    text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ\n\nاللَّهُمَّ مُصَوِّبَ الْقُلُوبِ تَوَّقَ قُلُوبَنَا عَلَى طَاعَتِكَ\n\nأَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ الَّتِي لاَ يُجَاوِزُهُنَّ بَرٌّ وَلاَ فَاجِرٌ، مِنْ شَرِّ مَا نَزَلَ بِالْهَوَاءِ، وَمِنْ شَرِّ مَا فِي السَّمَاءِ وَمَا نَزَلَ مِنْهَا، وَمِنْ شَرِّ مَا فِي الأَرْضِ وَمَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ مَا فِي الْبَحْرِ وَمَا يَدْخُلُهُ، وَمِنْ شَرِّ الضَّالِّينَ، وَمِنْ شَرِّ كُلِّ ذِي ضَرٍّ إِذَا وَقَبَ',
-    source: 'أدعية الرقية الشرعية',
-    color: '#8b5cf6'
-  },
+    id: 'sihr',
+    title: 'السحر والمس',
+    icon: '🛡️',
+    color: '#1d4ed8',
+    items: [
+      {
+        id: 'sihr1',
+        title: 'آيات إبطال السحر',
+        text: 'وَأَوْحَيْنَا إِلَىٰ مُوسَىٰ أَنْ أَلْقِ عَصَاكَ ۖ فَإِذَا هِيَ تَلْقَفُ مَا يَأْفِكُونَ ۝ فَوَقَعَ الْحَقُّ وَبَطَلَ مَا كَانُوا يَعْمَلُونَ ۝ فَغُلِبُوا هُنَالِكَ وَانقَلَبُوا صَاغِرِينَ',
+        source: 'الأعراف: 117-119',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'sihr2',
+        title: 'آيات السحر - يونس',
+        text: 'فَلَمَّا أَلْقَوْا قَالَ مُوسَىٰ مَا جِئْتُم بِهِ السِّحْرُ ۖ إِنَّ اللَّهَ سَيُبْطِلُهُ ۖ إِنَّ اللَّهَ لَا يُصْلِحُ عَمَلَ الْمُفْسِدِينَ ۝ وَيُحِقُّ اللَّهُ الْحَقَّ بِكَلِمَاتِهِ وَلَوْ كَرِهَ الْمُجْرِمُونَ',
+        source: 'يونس: 81-82',
+        repeat: 3,
+        hasAudio: false
+      },
+      {
+        id: 'sihr3',
+        title: 'آيات السحر - طه',
+        text: 'قَالَ بَلْ أَلْقُوا ۖ فَإِذَا حِبَالُهُمْ وَعِصِيُّهُمْ يُخَيَّلُ إِلَيْهِ مِن سِحْرِهِمْ أَنَّهَا تَسْعَىٰ ۝ فَأَوْجَسَ فِي نَفْسِهِ خِيفَةً مُّوسَىٰ ۝ قُلْنَا لَا تَخَفْ إِنَّكَ أَنتَ الْأَعْلَىٰ ۝ وَأَلْقِ مَا فِي يَمِينِكَ تَلْقَفْ مَا صَنَعُوا ۖ إِنَّمَا صَنَعُوا كَيْدُ سَاحِرٍ ۖ وَلَا يُفْلِحُ السَّاحِرُ حَيْثُ أَتَىٰ',
+        source: 'طه: 66-69',
+        repeat: 3,
+        hasAudio: false
+      },
+    ]
+  }
 ]
 
 // الأدعية المميزة
@@ -179,12 +344,37 @@ const surahNames = [
   'الفلق','الناس',
 ]
 
+// قائمة القراء - محسّنة مع مرتل ومجوّد
 const reciters = [
-  { id: 'alafasy', name: 'مشاري العفاسي', type: 'مرتل', server: 'https://server8.mp3quran.net/afs' },
-  { id: 'husary', name: 'محمود خليل الحصري', type: 'مرتل', server: 'https://server13.mp3quran.net/husr' },
-  { id: 'sudais', name: 'عبد الرحمن السديس', type: 'مرتل', server: 'https://server11.mp3quran.net/sds' },
-  { id: 'maher', name: 'ماهر المعيقلي', type: 'مرتل', server: 'https://server12.mp3quran.net/maher' },
-  { id: 'ghamdi', name: 'سعد الغامدي', type: 'مرتل', server: 'https://server7.mp3quran.net/s_gmd' },
+  // مرتل - القراء المشهورين
+  { id: 'alafasy', name: 'مشاري العفاسي', type: 'مرتل', server: 'https://server8.mp3quran.net/afs', flag: '🇰🇼' },
+  { id: 'husary', name: 'محمود خليل الحصري', type: 'مرتل', server: 'https://server13.mp3quran.net/husr', flag: '🇪🇬' },
+  { id: 'sudais', name: 'عبد الرحمن السديس', type: 'مرتل', server: 'https://server11.mp3quran.net/sds', flag: '🇸🇦' },
+  { id: 'maher', name: 'ماهر المعيقلي', type: 'مرتل', server: 'https://server12.mp3quran.net/maher', flag: '🇸🇦' },
+  { id: 'ghamdi', name: 'سعد الغامدي', type: 'مرتل', server: 'https://server7.mp3quran.net/s_gmd', flag: '🇸🇦' },
+  { id: 'basit', name: 'عبد الباسط عبد الصمد', type: 'مرتل', server: 'https://server7.mp3quran.net/basit', flag: '🇪🇬' },
+  { id: 'minshawi', name: 'محمد صديق المنشاوي', type: 'مرتل', server: 'https://server10.mp3quran.net/minsh', flag: '🇪🇬' },
+  { id: 'ajmy', name: 'أحمد العجمي', type: 'مرتل', server: 'https://server10.mp3quran.net/ajm', flag: '🇸🇦' },
+  { id: 'yasser', name: 'ياسر الدوسري', type: 'مرتل', server: 'https://server11.mp3quran.net/yasser', flag: '🇸🇦' },
+  { id: 'shuraim', name: 'سعود الشريم', type: 'مرتل', server: 'https://server7.mp3quran.net/shur', flag: '🇸🇦' },
+  { id: 'juhany', name: 'عبدالله الجهني', type: 'مرتل', server: 'https://server9.mp3quran.net/jhn', flag: '🇸🇦' },
+  { id: 'qatami', name: 'ناصر القطامي', type: 'مرتل', server: 'https://server6.mp3quran.net/qtm', flag: '🇸🇦' },
+  { id: 'fares', name: 'فارس عباد', type: 'مرتل', server: 'https://server8.mp3quran.net/frs_a', flag: '🇸🇦' },
+  { id: 'hani', name: 'هاني الرفاعي', type: 'مرتل', server: 'https://server9.mp3quran.net/hani', flag: '🇸🇦' },
+  { id: 'jaleel', name: 'خالد الجليل', type: 'مرتل', server: 'https://server9.mp3quran.net/jleel', flag: '🇸🇦' },
+  { id: 'budair', name: 'ابراهيم الدوسري', type: 'مرتل', server: 'https://server6.mp3quran.net/ibraheem', flag: '🇸🇦' },
+  { id: 'tablawi', name: 'محمد الطبلاوي', type: 'مرتل', server: 'https://server12.mp3quran.net/tblawi', flag: '🇪🇬' },
+  { id: 'basfar', name: 'عبدالله بصفر', type: 'مرتل', server: 'https://server6.mp3quran.net/s_bsfr', flag: '🇸🇦' },
+  { id: 'ayyoub', name: 'محمد أيوب', type: 'مرتل', server: 'https://server8.mp3quran.net/ayyub', flag: '🇸🇦' },
+  { id: 'luhaidan', name: 'محمد اللحيدان', type: 'مرتل', server: 'https://server8.mp3quran.net/lhdan', flag: '🇸🇦' },
+  { id: 'muaiqly', name: 'ماهر شخاشيرو', type: 'مرتل', server: 'https://server12.mp3quran.net/shkhshyr', flag: '🇸🇾' },
+  // مجوّد - التلاوات المجوّدة
+  { id: 'husary_mjwd', name: 'محمود خليل الحصري', type: 'مجوّد', server: 'https://server13.mp3quran.net/husr_mjwd', flag: '🇪🇬' },
+  { id: 'basit_mjwd', name: 'عبد الباسط عبد الصمد', type: 'مجوّد', server: 'https://server7.mp3quran.net/basit_mjwd', flag: '🇪🇬' },
+  { id: 'minsh_mjwd', name: 'محمد صديق المنشاوي', type: 'مجوّد', server: 'https://server10.mp3quran.net/minsh_mjwd', flag: '🇪🇬' },
+  { id: 'tablawi_mjwd', name: 'محمد الطبلاوي', type: 'مجوّد', server: 'https://server12.mp3quran.net/tblawi_mjwd', flag: '🇪🇬' },
+  { id: 'mustafa', name: 'مصطفى إسماعيل', type: 'مجوّد', server: 'https://server8.mp3quran.net/mustafa', flag: '🇪🇬' },
+  { id: 'shahat', name: 'محمود علي البنا', type: 'مجوّد', server: 'https://server8.mp3quran.net/bna', flag: '🇪🇬' },
 ]
 
 // تعليم الصلاة
@@ -518,7 +708,6 @@ function AzkarSection() {
 
   const azkarList = tab === 'morning' ? azkarMorning : azkarEvening
   const bg = dark ? '#1e293b' : '#fff'
-  const text = dark ? '#f8fafc' : '#1e293b'
   const muted = dark ? '#94a3b8' : '#64748b'
   const border = dark ? '#334155' : '#e2e8f0'
 
@@ -532,7 +721,7 @@ function AzkarSection() {
       3: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3', // Falak
       4: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3', // Nas
     }
-    const audio = new Audio(audioMap[id] || audioMap[1])
+    const audio = new Audio(audioMap[parseInt(id)] || audioMap[1])
     audioRef.current = audio
     setPlayingId(id)
     audio.onended = () => setPlayingId(null)
@@ -670,108 +859,328 @@ function AzkarSection() {
   )
 }
 
-// Ruqyah Section
+// Ruqyah Section - محسّن
+type RuqyahItem = {
+  id: string
+  title: string
+  text: string
+  source: string
+  repeat: number
+  hasAudio: boolean
+  audioId?: number
+}
+
 function RuqyahSection() {
-  const [selected, setSelected] = useState(ruqyahData[0])
+  const [selectedCategory, setSelectedCategory] = useState(0)
+  const [selectedItem, setSelectedItem] = useState<RuqyahItem | null>(null)
   const [playingId, setPlayingId] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const [readCount, setReadCount] = useState<Record<string, number>>({})
   const { dark } = useTheme()
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const bg = dark ? '#1e293b' : '#fff'
-  const text = dark ? '#f8fafc' : '#1e293b'
+  const textColor = dark ? '#f8fafc' : '#1e293b'
   const muted = dark ? '#94a3b8' : '#64748b'
-  const border = dark ? '#334155' : '#e2e8f0'
+  const borderColor = dark ? '#334155' : '#e2e8f0'
 
-  const playSurah = (id: string) => {
+  const category = ruqyahCategories[selectedCategory]
+
+  const playAudio = (audioId: number) => {
     if (audioRef.current) audioRef.current.pause()
-    if (playingId === id) { setPlayingId(null); return }
-
-    const audioMap: Record<string, string> = {
-      'fatiha': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
-      'ayat_kursi': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/255.mp3',
-      'ikhlas': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3',
-      'falak': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3',
-      'nas': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3',
+    
+    const itemId = selectedItem?.id || ''
+    if (playingId === itemId) { 
+      setPlayingId(null)
+      return 
     }
 
-    const url = audioMap[id]
-    if (url) {
-      const audio = new Audio(url)
-      audioRef.current = audio
-      setPlayingId(id)
-      audio.onended = () => setPlayingId(null)
-      audio.onerror = () => setPlayingId(null)
-      audio.play().catch(() => setPlayingId(null))
+    // تشغيل السورة كاملة
+    const url = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${audioId}.mp3`
+    
+    const audio = new Audio(url)
+    audioRef.current = audio
+    setPlayingId(itemId)
+    audio.onended = () => setPlayingId(null)
+    audio.onerror = () => {
+      setPlayingId(null)
+      // جرب رابط آخر
+      const altUrl = `https://server8.mp3quran.net/afs/${audioId.toString().padStart(3, '0')}.mp3`
+      const altAudio = new Audio(altUrl)
+      audioRef.current = altAudio
+      setPlayingId(itemId)
+      altAudio.onended = () => setPlayingId(null)
+      altAudio.onerror = () => setPlayingId(null)
+      altAudio.play().catch(() => setPlayingId(null))
     }
+    audio.play().catch(() => setPlayingId(null))
+  }
+
+  const incrementRead = (itemId: string, target: number) => {
+    const current = readCount[itemId] || 0
+    if (current < target) {
+      setReadCount({ ...readCount, [itemId]: current + 1 })
+      if (navigator.vibrate) navigator.vibrate(30)
+    }
+  }
+
+  const copyText = (text: string) => {
+    navigator.clipboard.writeText(text)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
   }
 
   return (
     <div>
       <div style={{ textAlign: 'center', marginBottom: 16 }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#7c3aed20' : '#faf5ff', color: '#7c3aed', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
+        <span style={{ 
+          display: 'inline-flex', alignItems: 'center', gap: 8, 
+          background: dark ? '#7c3aed20' : '#faf5ff', 
+          color: '#7c3aed', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 
+        }}>
           ✨ الرقية الشرعية
         </span>
       </div>
 
+      {/* الآية الافتتاحية */}
       <div style={{
-        background: dark ? '#4c1d9520' : '#faf5ff', border: `1px solid ${dark ? '#7c3aed40' : '#c4b5fd'}`,
-        borderRadius: 12, padding: 14, marginBottom: 16
+        background: dark ? '#4c1d9520' : 'linear-gradient(135deg, #faf5ff, #f3e8ff)', 
+        border: `2px solid ${dark ? '#7c3aed40' : '#c4b5fd'}`,
+        borderRadius: 16, padding: 16, marginBottom: 16, textAlign: 'center'
       }}>
-        <p style={{ color: dark ? '#c4b5fd' : '#5b21b6', fontSize: 13, textAlign: 'center', lineHeight: 1.8, fontFamily: amiri, margin: 0 }}>
-          ﴿ وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ ﴾ [الإسراء: 82]
+        <div style={{ fontSize: 28, marginBottom: 8 }}>🕌</div>
+        <p style={{ 
+          color: dark ? '#c4b5fd' : '#5b21b6', fontSize: 16, 
+          lineHeight: 2, fontFamily: amiri, margin: 0 
+        }}>
+          ﴿ وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ ﴾
         </p>
+        <p style={{ color: muted, fontSize: 12, marginTop: 8 }}>سورة الإسراء: 82</p>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16, maxHeight: 200, overflowY: 'auto' }}>
-        {ruqyahData.map(item => {
-          const isAudioSurah = ['fatiha', 'ayat_kursi', 'ikhlas', 'falak', 'nas'].includes(item.id)
-          return (
-            <div
-              key={item.id}
-              onClick={() => setSelected(item)}
-              style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                padding: '12px 14px', borderRadius: 12, cursor: 'pointer',
-                background: selected.id === item.id ? (dark ? '#4c1d9540' : '#f3e8ff') : bg,
-                border: `1px ${selected.id === item.id ? 'solid #7c3aed' : `solid ${border}`}`,
-                transition: 'all 0.2s'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{
-                  width: 32, height: 32, borderRadius: 8,
-                  background: item.color, color: '#fff',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14
-                }}>📖</div>
-                <div>
-                  <div style={{ fontWeight: 700, color: text, fontSize: 13 }}>{item.title}</div>
-                  <div style={{ fontSize: 11, color: muted }}>{item.source}</div>
+      {/* التصنيفات */}
+      <div style={{ 
+        display: 'flex', gap: 6, marginBottom: 16, overflowX: 'auto', 
+        padding: '4px 0', WebkitOverflowScrolling: 'touch' 
+      }}>
+        {ruqyahCategories.map((cat, idx) => (
+          <button
+            key={cat.id}
+            onClick={() => { setSelectedCategory(idx); setSelectedItem(null) }}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 6,
+              padding: '10px 14px', borderRadius: 12, border: 'none',
+              background: selectedCategory === idx 
+                ? cat.color 
+                : dark ? '#334155' : '#f1f5f9',
+              color: selectedCategory === idx ? '#fff' : muted,
+              fontWeight: 600, fontSize: 12, cursor: 'pointer',
+              whiteSpace: 'nowrap', flexShrink: 0
+            }}
+          >
+            <span style={{ fontSize: 16 }}>{cat.icon}</span>
+            {cat.title}
+          </button>
+        ))}
+      </div>
+
+      {/* قائمة الأذكار في التصنيف المحدد */}
+      {!selectedItem ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {category.items.map(item => {
+            const count = readCount[item.id] || 0
+            const completed = count >= item.repeat
+            
+            return (
+              <div
+                key={item.id}
+                onClick={() => setSelectedItem(item)}
+                style={{
+                  background: completed 
+                    ? (dark ? '#064e3b' : '#ecfdf5') 
+                    : bg,
+                  border: `2px solid ${completed ? '#10b981' : borderColor}`,
+                  borderRadius: 14, padding: 14, cursor: 'pointer',
+                  transition: 'all 0.2s'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{
+                      width: 40, height: 40, borderRadius: 10,
+                      background: `${category.color}20`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: 18
+                    }}>
+                      {completed ? '✅' : category.icon}
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, color: textColor, fontSize: 14 }}>{item.title}</div>
+                      <div style={{ fontSize: 11, color: muted }}>{item.source}</div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {item.hasAudio && (
+                      <button
+                        onClick={e => { e.stopPropagation(); setSelectedItem(item); playAudio(item.audioId!) }}
+                        style={{
+                          width: 36, height: 36, borderRadius: '50%', border: 'none',
+                          background: playingId === item.id ? '#dc2626' : category.color,
+                          color: '#fff', cursor: 'pointer', fontSize: 14,
+                          display: 'flex', alignItems: 'center', justifyContent: 'center'
+                        }}
+                      >
+                        {playingId === item.id ? '⏸' : '🔊'}
+                      </button>
+                    )}
+                    <div style={{
+                      padding: '4px 10px', borderRadius: 20,
+                      background: completed ? '#10b981' : dark ? '#475569' : '#f1f5f9',
+                      color: completed ? '#fff' : muted,
+                      fontSize: 11, fontWeight: 600
+                    }}>
+                      {count}/{item.repeat}
+                    </div>
+                  </div>
                 </div>
               </div>
-              {isAudioSurah && (
-                <button onClick={e => { e.stopPropagation(); playSurah(item.id) }} style={{
-                  width: 32, height: 32, borderRadius: '50%', border: 'none',
-                  background: playingId === item.id ? '#dc2626' : '#2563eb',
-                  color: '#fff', cursor: 'pointer', fontSize: 12
-                }}>{playingId === item.id ? '⏸' : '▶️'}</button>
-              )}
-            </div>
-          )
-        })}
-      </div>
-
-      <div style={{ background: dark ? '#334155' : '#fff', border: `2px solid ${selected.color}`, borderRadius: 16, padding: 20 }}>
-        <h3 style={{ color: selected.color, marginBottom: 8, fontSize: 16, textAlign: 'center' }}>{selected.title}</h3>
-        <p style={{ fontSize: 12, color: muted, textAlign: 'center', margin: '0 0 12px' }}>{selected.source}</p>
-        <div style={{ background: dark ? '#1e293b' : '#f8fafc', borderRadius: 12, padding: 16, marginBottom: 16 }}>
-          <p style={{ fontFamily: amiri, fontSize: 18, color: text, lineHeight: 2.4, margin: 0, whiteSpace: 'pre-wrap', textAlign: 'center' }}>{selected.text}</p>
+            )
+          })}
         </div>
-        <button onClick={() => { navigator.clipboard.writeText(selected.text); setCopied(true); setTimeout(() => setCopied(false), 2000) }} style={{
-          width: '100%', padding: 14, borderRadius: 12, border: 'none',
-          background: copied ? '#10b981' : selected.color, color: '#fff',
-          cursor: 'pointer', fontWeight: 700
-        }}>{copied ? '✅ تم النسخ' : '📋 نسخ الرقية'}</button>
+      ) : (
+        /* عرض الرقية المحددة */
+        <div style={{
+          background: bg,
+          border: `2px solid ${category.color}`,
+          borderRadius: 20, padding: 20
+        }}>
+          {/* رأس البطاقة */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+            <button
+              onClick={() => setSelectedItem(null)}
+              style={{
+                padding: '8px 14px', borderRadius: 10, border: 'none',
+                background: dark ? '#475569' : '#f1f5f9',
+                color: textColor, fontWeight: 600, fontSize: 13, cursor: 'pointer'
+              }}
+            >
+              ← رجوع
+            </button>
+            {selectedItem.hasAudio && (
+              <button
+                onClick={() => playAudio(selectedItem.audioId!)}
+                style={{
+                  padding: '8px 16px', borderRadius: 10, border: 'none',
+                  background: playingId === selectedItem.id ? '#dc2626' : category.color,
+                  color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', gap: 6
+                }}
+              >
+                {playingId === selectedItem.id ? '⏸ إيقاف' : '🔊 استماع'}
+              </button>
+            )}
+          </div>
+
+          {/* العنوان */}
+          <div style={{ textAlign: 'center', marginBottom: 16 }}>
+            <div style={{ fontSize: 32, marginBottom: 8 }}>{category.icon}</div>
+            <h3 style={{ color: category.color, margin: '0 0 4px', fontSize: 18, fontWeight: 700 }}>
+              {selectedItem.title}
+            </h3>
+            <p style={{ color: muted, fontSize: 12, margin: 0 }}>{selectedItem.source}</p>
+          </div>
+
+          {/* نص الرقية */}
+          <div style={{
+            background: dark ? '#0f172a' : '#f8fafc',
+            borderRadius: 16, padding: 20, marginBottom: 16,
+            border: `1px solid ${borderColor}`
+          }}>
+            <p style={{
+              fontFamily: amiri, fontSize: 22, color: textColor,
+              lineHeight: 2.6, margin: 0, whiteSpace: 'pre-wrap',
+              textAlign: 'center'
+            }}>
+              {selectedItem.text}
+            </p>
+          </div>
+
+          {/* عداد التكرار */}
+          <div style={{
+            background: `${category.color}10`,
+            borderRadius: 16, padding: 20, marginBottom: 16, textAlign: 'center'
+          }}>
+            <div style={{ fontSize: 13, color: category.color, marginBottom: 8, fontWeight: 600 }}>
+              عدد مرات القراءة المطلوبة
+            </div>
+            <div style={{ 
+              fontSize: 48, fontWeight: 700, color: category.color, marginBottom: 12 
+            }}>
+              {readCount[selectedItem.id] || 0} / {selectedItem.repeat}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <button
+                onClick={() => incrementRead(selectedItem.id, selectedItem.repeat)}
+                disabled={(readCount[selectedItem.id] || 0) >= selectedItem.repeat}
+                style={{
+                  width: 70, height: 70, borderRadius: '50%',
+                  background: (readCount[selectedItem.id] || 0) >= selectedItem.repeat
+                    ? '#10b981'
+                    : `linear-gradient(135deg, ${category.color}, ${category.color}cc)`,
+                  color: '#fff', border: 'none', fontSize: 28, cursor: 'pointer',
+                  boxShadow: `0 4px 15px ${category.color}40`
+                }}
+              >
+                {(readCount[selectedItem.id] || 0) >= selectedItem.repeat ? '✓' : '📿'}
+              </button>
+              <button
+                onClick={() => setReadCount({ ...readCount, [selectedItem.id]: 0 })}
+                style={{
+                  padding: '12px 20px', borderRadius: 12,
+                  background: dark ? '#475569' : '#f1f5f9',
+                  color: muted, border: 'none', fontWeight: 600, cursor: 'pointer'
+                }}
+              >
+                إعادة
+              </button>
+            </div>
+            {(readCount[selectedItem.id] || 0) >= selectedItem.repeat && (
+              <div style={{
+                marginTop: 16, padding: '10px 16px', borderRadius: 10,
+                background: '#ecfdf5', color: '#047857', fontWeight: 600
+              }}>
+                ✅ أكملت القراءة - بارك الله فيك
+              </div>
+            )}
+          </div>
+
+          {/* زر النسخ */}
+          <button
+            onClick={() => copyText(selectedItem.text)}
+            style={{
+              width: '100%', padding: 16, borderRadius: 14, border: 'none',
+              background: copied ? '#10b981' : category.color,
+              color: '#fff', cursor: 'pointer', fontWeight: 700, fontSize: 16
+            }}
+          >
+            {copied ? '✅ تم النسخ' : '📋 نسخ النص'}
+          </button>
+        </div>
+      )}
+
+      {/* نصيحة */}
+      <div style={{
+        marginTop: 16, padding: 14, borderRadius: 12,
+        background: dark ? '#1e293b' : '#fffbeb',
+        border: `1px solid ${dark ? '#475569' : '#fde68a'}`
+      }}>
+        <p style={{ 
+          color: dark ? '#fcd34d' : '#92400e', fontSize: 12, 
+          textAlign: 'center', lineHeight: 1.8, margin: 0 
+        }}>
+          💡 <strong>نصيحة:</strong> اقرأ الرقية بتدبر وخشوع، وضع يدك على موضع الألم إن وجد، 
+          واستعن بالله وتوكل عليه فهو الشافي المعافي.
+        </p>
       </div>
     </div>
   )
@@ -961,7 +1370,7 @@ function DuaRequests() {
   )
 }
 
-// Mushaf Reader
+// Mushaf Reader - محسّن مع قائمة قراء أفضل
 const TOTAL_PAGES = 604
 function MushafReader() {
   const [pageNum, setPageNum] = useState(1)
@@ -974,6 +1383,7 @@ function MushafReader() {
   const [playingAyah, setPlayingAyah] = useState<number | null>(null)
   const [showReciters, setShowReciters] = useState(false)
   const [surahPlaying, setSurahPlaying] = useState(false)
+  const [reciterFilter, setReciterFilter] = useState<'all' | 'مرتل' | 'مجوّد'>('all')
   const { dark } = useTheme()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const surahAudioRef = useRef<HTMLAudioElement | null>(null)
@@ -981,6 +1391,11 @@ function MushafReader() {
   const bg = dark ? '#1e293b' : '#fff'
   const text = dark ? '#f8fafc' : '#1e293b'
   const border = dark ? '#334155' : '#e2e8f0'
+  const muted = dark ? '#94a3b8' : '#64748b'
+
+  const filteredReciters = reciterFilter === 'all' 
+    ? reciters 
+    : reciters.filter(r => r.type === reciterFilter)
 
   useEffect(() => {
     setLoading(true); setSelectedAyah(null); setTafseer('')
@@ -1039,6 +1454,7 @@ function MushafReader() {
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: dark ? '#2563eb20' : '#eff6ff', color: '#2563eb', padding: '8px 16px', borderRadius: 999, fontSize: 14, fontWeight: 600 }}>📖 المصحف الشريف</span>
       </div>
 
+      {/* اختيار القارئ */}
       <div style={{ marginBottom: 16 }}>
         <button onClick={() => setShowReciters(!showReciters)} style={{
           width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -1047,20 +1463,54 @@ function MushafReader() {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 18 }}>🎙️</span>
-            <span style={{ fontWeight: 600 }}>{selectedReciter.name}</span>
+            <div style={{ textAlign: 'right' }}>
+              <span style={{ fontWeight: 600, display: 'block' }}>{selectedReciter.flag} {selectedReciter.name}</span>
+              <span style={{ fontSize: 11, opacity: 0.8 }}>{selectedReciter.type}</span>
+            </div>
           </div>
           <span>{showReciters ? '▲' : '▼'}</span>
         </button>
         {showReciters && (
-          <div style={{ marginTop: 8, background: bg, borderRadius: 12, border: `1px solid ${border}`, overflow: 'hidden', maxHeight: 200, overflowY: 'auto' }}>
-            {reciters.map(r => (
-              <button key={r.id} onClick={() => { setSelectedReciter(r); setShowReciters(false) }} style={{
-                width: '100%', padding: '12px 16px', border: 'none', borderBottom: `1px solid ${border}`,
-                background: selectedReciter.id === r.id ? (dark ? '#1e3a5f' : '#eff6ff') : bg,
-                cursor: 'pointer', textAlign: 'right', fontWeight: selectedReciter.id === r.id ? 700 : 400,
-                color: selectedReciter.id === r.id ? '#2563eb' : text
-              }}>{selectedReciter.id === r.id && '✓ '}{r.name}</button>
-            ))}
+          <div style={{ marginTop: 8, background: bg, borderRadius: 12, border: `1px solid ${border}`, overflow: 'hidden' }}>
+            {/* فلاتر نوع التلاوة */}
+            <div style={{ display: 'flex', gap: 4, padding: 8, borderBottom: `1px solid ${border}` }}>
+              {(['all', 'مرتل', 'مجوّد'] as const).map(filter => (
+                <button
+                  key={filter}
+                  onClick={() => setReciterFilter(filter)}
+                  style={{
+                    flex: 1, padding: '8px 12px', borderRadius: 8, border: 'none',
+                    background: reciterFilter === filter ? '#2563eb' : dark ? '#334155' : '#f1f5f9',
+                    color: reciterFilter === filter ? '#fff' : muted,
+                    fontWeight: 600, fontSize: 12, cursor: 'pointer'
+                  }}
+                >
+                  {filter === 'all' ? 'الكل' : filter}
+                </button>
+              ))}
+            </div>
+            {/* قائمة القراء */}
+            <div style={{ maxHeight: 300, overflowY: 'auto' }}>
+              {filteredReciters.map(r => (
+                <button key={r.id} onClick={() => { setSelectedReciter(r); setShowReciters(false) }} style={{
+                  width: '100%', padding: '12px 16px', border: 'none', borderBottom: `1px solid ${border}`,
+                  background: selectedReciter.id === r.id ? (dark ? '#1e3a5f' : '#eff6ff') : bg,
+                  cursor: 'pointer', textAlign: 'right', fontWeight: selectedReciter.id === r.id ? 700 : 400,
+                  color: selectedReciter.id === r.id ? '#2563eb' : text,
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {selectedReciter.id === r.id && <span style={{ color: '#10b981' }}>✓</span>}
+                    <span>{r.flag} {r.name}</span>
+                  </div>
+                  <span style={{ 
+                    fontSize: 10, padding: '2px 8px', borderRadius: 999,
+                    background: r.type === 'مجوّد' ? '#dc262620' : '#05966920',
+                    color: r.type === 'مجوّد' ? '#dc2626' : '#059669'
+                  }}>{r.type}</span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
@@ -1173,7 +1623,6 @@ function Tasbeeh() {
 
   const bg = dark ? '#1e293b' : '#fff'
   const text = dark ? '#f8fafc' : '#1e293b'
-  const border = dark ? '#334155' : '#e2e8f0'
 
   return (
     <div style={{ textAlign: 'center' }}>
@@ -1229,7 +1678,6 @@ function PrayerLearning() {
   const [step, setStep] = useState(0)
   const { dark } = useTheme()
   const bg = dark ? '#1e293b' : '#fff'
-  const text = dark ? '#f8fafc' : '#1e293b'
   const border = dark ? '#334155' : '#e2e8f0'
 
   return (
@@ -1283,7 +1731,6 @@ function Khatma() {
   useEffect(() => { try { localStorage.setItem('khatma_surahs', JSON.stringify(cSur)) } catch {} }, [cSur])
 
   const bg = dark ? '#1e293b' : '#fff'
-  const text = dark ? '#f8fafc' : '#1e293b'
   const border = dark ? '#334155' : '#e2e8f0'
   const jN = cJuz.filter(Boolean).length, sN = cSur.filter(Boolean).length
   const pct = view === 'juz' ? (jN / 30) * 100 : (sN / 114) * 100
@@ -1357,8 +1804,7 @@ function Quiz() {
   const [hi, setHi] = useState(() => { try { return parseInt(localStorage.getItem('quiz_hi') || '0') } catch { return 0 } })
   const { dark } = useTheme()
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const bg = dark ? '#1e293b' : '#fff'
-  const text = dark ? '#f8fafc' : '#1e293b'
+  const textColor = dark ? '#f8fafc' : '#1e293b'
   const border = dark ? '#334155' : '#e2e8f0'
 
   const answer = useCallback((idx: number) => {
@@ -1417,7 +1863,7 @@ function Quiz() {
         <div style={{ width: 52, height: 52, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, fontWeight: 700, border: `4px solid ${time <= 5 ? '#f87171' : '#a78bfa'}`, color: time <= 5 ? '#ef4444' : '#7c3aed' }}>{time}</div>
       </div>
       <div style={{ background: dark ? '#4c1d9520' : '#faf5ff', borderRadius: 16, padding: 18, marginBottom: 16, textAlign: 'center' }}>
-        <h3 style={{ fontSize: 16, fontWeight: 700, color: text, margin: 0 }}>{q.q}</h3>
+        <h3 style={{ fontSize: 16, fontWeight: 700, color: textColor, margin: 0 }}>{q.q}</h3>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {q.options.map((o, i) => {
@@ -1437,7 +1883,6 @@ function EidTakbeer() {
   const [copied, setCopied] = useState(false)
   const { dark } = useTheme()
   const bg = dark ? '#1e293b' : '#fff'
-  const text = dark ? '#f8fafc' : '#1e293b'
   const border = dark ? '#334155' : '#e2e8f0'
   const opt = eidTakbeerOptions[sel]
 
@@ -1494,7 +1939,6 @@ function HomePage({ setTab }: { setTab: (tab: Tab) => void }) {
   const { dark } = useTheme()
   const bg = dark ? '#1e293b' : '#fff'
   const text = dark ? '#f8fafc' : '#1e293b'
-  const border = dark ? '#334155' : '#e2e8f0'
 
   return (
     <div>
@@ -1558,7 +2002,6 @@ export default function App() {
 
   const bg = dark ? '#0f172a' : 'linear-gradient(to bottom,#ecfdf5,#ffffff,#fffbeb)'
   const cardBg = dark ? '#1e293b' : '#fff'
-  const text = dark ? '#f8fafc' : '#1e293b'
   const headerBg = dark ? 'rgba(30,41,59,0.95)' : 'rgba(255,255,255,0.9)'
   const headerBorder = dark ? '#334155' : '#d1fae5'
 
