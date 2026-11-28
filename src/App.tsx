@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import DevCredit from './DevCredit'
 
 // ========== Data ==========
 const tasbeehOptions = [
@@ -2043,10 +2044,7 @@ export default function App() {
               ❝ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ❞
             </p>
             <p style={{ fontSize: 11, color: dark ? '#475569' : '#d1d5db', margin: '0 0 12px' }}>سورة الرعد - آية 28</p>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 10, background: dark ? '#334155' : 'rgba(5,150,105,0.08)', border: `1px solid ${dark ? '#475569' : 'rgba(5,150,105,0.15)'}` }}>
-              <span style={{ fontSize: 12, color: dark ? '#94a3b8' : '#6b7280' }}>Developed by</span>
-              <a href="https://abdo-oraby.myftp.org/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: '#059669', textDecoration: 'none' }}>Abdo Oraby</a>
-            </div>
+            <DevCredit dark={dark} />
           </footer>
         </main>
 
@@ -2058,6 +2056,10 @@ export default function App() {
           body { margin: 0; }
           button { font-family: inherit; }
           button:active { transform: scale(0.97); }
+          .dev-credit__name { font-size: 38px; }
+          .dev-credit__link:hover .dev-credit__url { opacity: .7; }
+          .dev-credit__url { transition: opacity .2s; }
+          @media (max-width: 480px) { .dev-credit__name { font-size: 32px; } }
           ::-webkit-scrollbar { width: 3px; height: 3px; }
           ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
         `}</style>
