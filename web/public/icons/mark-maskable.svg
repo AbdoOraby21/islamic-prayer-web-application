@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#F4EEE2"/>
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#123A2B" stroke-width="4" opacity="0.25"/>
+  <polygon points="256.00,100.60 411.40,256.00 256.00,411.40 100.60,256.00" fill="none" stroke="#123A2B" stroke-width="16" stroke-linejoin="miter"/>
+  <polygon points="365.88,146.12 365.88,365.88 146.12,365.88 146.12,146.12" fill="none" stroke="#123A2B" stroke-width="16" stroke-linejoin="miter"/>
+  <polygon points="256.00,172.00 315.40,196.60 340.00,256.00 315.40,315.40 256.00,340.00 196.60,315.40 172.00,256.00 196.60,196.60" fill="none" stroke="#96762F" stroke-width="9"/>
+  <path d="M222.25 174.51 Q256.00 50.20 289.75 174.51" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/><path d="M289.75 174.51 Q401.52 110.48 337.49 222.25" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/><path d="M337.49 222.25 Q461.80 256.00 337.49 289.75" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/><path d="M337.49 289.75 Q401.52 401.52 289.75 337.49" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/><path d="M289.75 337.49 Q256.00 461.80 222.25 337.49" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/><path d="M222.25 337.49 Q110.48 401.52 174.51 289.75" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/><path d="M174.51 289.75 Q50.20 256.00 174.51 222.25" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/><path d="M174.51 222.25 Q110.48 110.48 222.25 174.51" stroke="#BF9F5B" stroke-width="5" fill="none" opacity="0.55"/>
+  <circle cx="256" cy="256" r="17" fill="#123A2B"/>
+</svg>

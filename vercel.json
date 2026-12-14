@@ -1,8 +1,6 @@
 {
-  "installCommand": "rm -rf node_modules && npm install --production=false",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "framework": "vite",
+  "outputDirectory": "web/dist",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

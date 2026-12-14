@@ -1,0 +1,1140 @@
+/* ==========================================================================
+   Screens
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ prayer hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 56px;
+  align-items: start;
+  padding: 10px 0 30px;
+}
+
+.hero__now {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.hero__name {
+  /* Amiri here, not Aref Ruqaa: the prayer name is the one word on the screen
+     that must never be misread, and Ruqaa's overlaps cost legibility at this size. */
+  font-family: var(--font-scripture);
+  font-weight: 700;
+  font-size: 54px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin-top: -2px;
+  padding-block: 4px 0;
+}
+
+.hero__clock {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: -4px;
+}
+
+.hero__clock-label {
+  font-size: 12px;
+  color: var(--ink-3);
+  min-width: 34px;
+}
+
+.hero__count {
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 2px;
+  /* digits + separators are an LTR run; without this the RTL paragraph
+     reverses the groups and the countdown reads backwards */
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.hero__count i {
+  font-style: normal;
+  color: var(--brass-2);
+  font-size: 0.78em;
+  transform: translateY(-0.06em);
+}
+
+.hero__when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.hero__when b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero__when .sep {
+  width: 1px;
+  height: 11px;
+  background: var(--line-2);
+}
+
+.hero__bar {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 420px;
+}
+
+.hero__bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* the prayer board sits inside a mihrab niche */
+
+.niche {
+  position: relative;
+  padding: 0;
+}
+
+.niche__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--brass-2);
+}
+
+.niche__inner {
+  position: relative;
+  padding: 96px 40px 32px;
+}
+
+.niche__caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--ink-4);
+}
+
+.times {
+  display: flex;
+  flex-direction: column;
+}
+
+.times__row {
+  display: grid;
+  grid-template-columns: 22px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.times__row:last-child {
+  border-bottom: 0;
+}
+
+.times__icon {
+  color: var(--ink-4);
+  display: flex;
+}
+
+.times__name {
+  font-size: 13.5px;
+}
+
+.times__time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+}
+
+.times__mer {
+  font-size: 10px;
+  color: var(--ink-4);
+  margin-inline-start: 3px;
+}
+
+.times__tag {
+  font-size: 10px;
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+  min-width: 46px;
+  text-align: end;
+}
+
+.times__row.is-passed {
+  color: var(--ink-4);
+}
+
+.times__row.is-passed .times__time,
+.times__row.is-passed .times__name {
+  color: var(--ink-4);
+}
+
+.times__row.is-next {
+  color: var(--ink);
+}
+
+.times__row.is-next .times__name {
+  font-weight: 500;
+}
+
+.times__row.is-next .times__time {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.times__row.is-next .times__icon {
+  color: var(--brass);
+}
+
+.times__row.is-next .times__tag {
+  color: var(--green-2);
+}
+
+/* ----------------------------------------------------------------- home blocks */
+
+.bands {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  padding-top: 34px;
+}
+
+.band {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.band__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.band__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.band__meta {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.azkar-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.azkar-strip:last-child {
+  border-bottom: 0;
+}
+
+.ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+
+.ring svg {
+  transform: rotate(-90deg);
+}
+
+.ring__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stack__row:last-child {
+  border-bottom: 0;
+}
+
+.stack__label {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.stack__value {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.stack__value--display {
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.occasion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.occasion:last-child {
+  border-bottom: 0;
+}
+
+.occasion__name {
+  font-size: 13px;
+}
+
+.occasion__in {
+  font-size: 11.5px;
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------- azkar */
+
+.azkar__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.zikr {
+  position: relative;
+  padding: 24px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.zikr__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.zikr__title {
+  font-size: 11.5px;
+  color: var(--brass);
+}
+
+.zikr__badge {
+  font-size: 10.5px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.zikr__text {
+  font-family: var(--font-scripture);
+  font-size: 1.36rem;
+  line-height: 2.1;
+  color: var(--ink);
+  cursor: pointer;
+  padding-block: 2px;
+  transition: color 0.2s var(--ease);
+}
+
+.zikr__text:active {
+  color: var(--green-2);
+}
+
+.zikr__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.zikr__counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.zikr__counter b {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.zikr__track {
+  flex: 1;
+  max-width: 200px;
+  height: 2px;
+  background: rgba(25, 23, 19, 0.1);
+  position: relative;
+}
+
+.zikr__track span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--brass-2);
+  transition: width 0.3s var(--ease);
+}
+
+.zikr.is-done .zikr__text {
+  color: var(--ink-3);
+}
+
+.zikr.is-done .zikr__title {
+  color: var(--green-2);
+}
+
+.audio-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------------------- tasbih */
+
+.tasbih {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 56px;
+  align-items: start;
+}
+
+.beads {
+  position: relative;
+  width: min(430px, 82vw);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.beads__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.beads__center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.beads__phrase {
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1.6;
+  color: var(--green);
+  text-align: center;
+  max-width: 220px;
+}
+
+.beads__count {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 76px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.beads__target {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.beads:active .beads__count {
+  transform: scale(0.985);
+}
+
+.beads__count {
+  transition: transform 0.12s var(--ease);
+}
+
+.tasbih__side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.phrase-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tasbih__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.stat {
+  background: var(--paper-2);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat__label {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+
+.stat__value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display);
+  line-height: 1.3;
+}
+
+/* ---------------------------------------------------------------------- qibla */
+
+.qibla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 56px;
+  align-items: center;
+}
+
+.rose {
+  position: relative;
+  width: min(440px, 84vw);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.rose__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rose__readout {
+  display: none;
+}
+
+.rose__deg {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.rose__unit {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.rose__caption {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------------- khitma */
+
+.khitma {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 56px;
+  align-items: start;
+}
+
+.juz-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.juz {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  background: var(--paper-2);
+  transition: all 0.16s var(--ease);
+}
+
+.juz:hover {
+  border-color: var(--brass-2);
+}
+
+.juz.is-done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #f4eee2;
+}
+
+.surah-list {
+  columns: 2;
+  column-gap: 28px;
+  font-size: 12.5px;
+}
+
+.surah-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  break-inside: avoid;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.surah-list li.is-done {
+  color: var(--ink-4);
+}
+
+.surah-list .n {
+  font-size: 10.5px;
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+  min-width: 22px;
+}
+
+/* ----------------------------------------------------------------------- duas */
+
+.dua-feature {
+  position: relative;
+  padding: 34px 0 30px;
+  border-bottom: 1px solid var(--line-2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.dua-feature__text {
+  font-family: var(--font-scripture);
+  font-size: 1.5rem;
+  line-height: 2.1;
+  max-width: 40ch;
+}
+
+.dua-feature__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.dua-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+}
+
+.dua-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dua-item__title {
+  font-size: 11.5px;
+  color: var(--brass);
+  margin-bottom: 6px;
+}
+
+.dua-item__text {
+  font-family: var(--font-scripture);
+  font-size: 1.16rem;
+  line-height: 2;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------------- learn */
+
+.rakaat {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rakaat th {
+  text-align: start;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--ink-3);
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.rakaat td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rakaat td:first-child {
+  color: var(--ink);
+}
+
+.lesson {
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 0;
+  text-align: start;
+}
+
+.lesson__title {
+  font-size: 14px;
+}
+
+.lesson__body {
+  padding: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lesson__step {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+
+.lesson__step .n {
+  color: var(--brass);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+/* ----------------------------------------------------------------------- quiz */
+
+.quiz {
+  max-width: 620px;
+}
+
+.quiz__q {
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.quiz__opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz__opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-align: start;
+  font-size: 14px;
+  transition: all 0.16s var(--ease);
+  background: var(--paper-2);
+}
+
+.quiz__opt:hover {
+  border-color: var(--line-2);
+}
+
+.quiz__opt.is-right {
+  border-color: var(--green);
+  background: var(--green-wash);
+}
+
+.quiz__opt.is-wrong {
+  border-color: var(--clay);
+  background: rgba(162, 84, 58, 0.08);
+}
+
+.quiz__opt .k {
+  font-size: 11px;
+  color: var(--ink-4);
+  min-width: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------------- settings */
+
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 56px;
+  align-items: start;
+}
+
+.settings > div {
+  min-width: 0;
+}
+
+.setgroup {
+  padding-bottom: 26px;
+}
+
+.setgroup__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-2);
+  margin-bottom: 4px;
+}
+
+.setgroup__title {
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.setgroup__hint {
+  font-size: 11px;
+  color: var(--ink-4);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prayer-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prayer-toggle:last-child {
+  border-bottom: 0;
+}
+
+.prayer-toggle__name {
+  font-size: 13px;
+}
+
+.prayer-toggle__time {
+  font-size: 11px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: 6px;
+}
+
+/* ------------------------------------------------------------------- misc bits */
+
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--brass-wash);
+  background: rgba(235, 224, 198, 0.4);
+  border-radius: 2px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.notice svg {
+  color: var(--brass);
+  flex: none;
+  margin-top: 2px;
+}
+
+.empty {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 84px;
+  display: flex;
+  justify-content: center;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.toast__inner {
+  background: var(--ink);
+  color: var(--paper-2);
+  font-size: 12.5px;
+  padding: 9px 16px;
+  border-radius: 2px;
+  box-shadow: 0 10px 24px -14px rgba(25, 23, 19, 0.6);
+  animation: toastin 0.24s var(--ease) both;
+}
+
+@keyframes toastin {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------------- responsive */
+
+@media (max-width: 1180px) {
+  .hero {
+    gap: 40px;
+  }
+
+  .tasbih,
+  .qibla,
+  .khitma {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .hero__count {
+    font-size: 52px;
+  }
+
+  .hero__name {
+    font-size: 40px;
+  }
+
+  .niche__inner {
+    padding: 68px 26px 26px;
+  }
+
+  .bands {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .tasbih,
+  .qibla,
+  .khitma,
+  .settings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .dua-list {
+    grid-template-columns: 1fr;
+  }
+
+  .juz-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-top: 0;
+    gap: 20px;
+  }
+
+  .hide-sm {
+    display: none !important;
+  }
+
+  .hero__now {
+    gap: 6px;
+    padding-top: 0;
+  }
+
+  .hero__name {
+    font-size: 40px;
+    line-height: 1.4;
+    margin-top: 0;
+  }
+
+  .hero__clock {
+    gap: 10px;
+  }
+
+  .hero__count {
+    font-size: 40px;
+  }
+
+  .hero__bar {
+    margin-top: 10px;
+  }
+
+  .hero__actions {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .niche__inner {
+    padding: 58px 18px 20px;
+  }
+
+  .hero__when {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .screen__note {
+    display: none;
+  }
+
+  .zikr__text {
+    font-size: 1.22rem;
+    line-height: 2.15;
+  }
+
+  .beads__count {
+    font-size: 62px;
+  }
+
+  .beads__phrase {
+    font-size: 20px;
+  }
+
+  .rose__deg {
+    font-size: 32px;
+  }
+
+  .surah-list {
+    columns: 1;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .tasbih__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dua-feature__text {
+    font-size: 1.28rem;
+  }
+}
